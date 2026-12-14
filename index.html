@@ -18,6 +18,19 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;border
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 button:disabled{opacity:.45;cursor:not-allowed}
 input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(30% 25% at 20% 20%,#2fd59b2a,transparent 70%),radial-gradient(28% 24% at 80% 30%,#ff5a4e2a,transparent 70%),radial-gradient(35% 30% at 50% 85%,#ffcb451e,transparent 70%);animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(5%,-4%) rotate(10deg)}}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-3deg)}}
+@keyframes pop{0%{transform:scale(.2) rotate(-14deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes glow{50%{box-shadow:0 0 30px #ffcb45aa}}
+@keyframes shine{0%,70%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(320%) skewX(-20deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes flashG{0%{box-shadow:0 0 0 0 #2fd59bcc}100%{box-shadow:0 0 0 30px #2fd59b00}}
+@keyframes flashR{0%{box-shadow:0 0 0 0 #ff5a4ecc}100%{box-shadow:0 0 0 30px #ff5a4e00}}
+@keyframes rise{0%{opacity:0;transform:translateY(0) scale(.8)}15%{opacity:1;transform:translateY(-10px) scale(1.1)}100%{opacity:0;transform:translateY(-60px)}}
+@keyframes pulse{50%{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -47,6 +60,24 @@ input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card2
 .sel{outline:2px solid var(--sup)}
 .toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--sup);padding:10px 16px;border-radius:14px;font-weight:800;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
+.r3{box-shadow:0 0 14px #a06bff33}.r4{box-shadow:0 0 18px #ff4fa355}.r5{box-shadow:0 0 22px #ffcb4566;animation:glow 2s ease-in-out infinite}
+.it.won{animation:pulse .6s ease-in-out 3;outline:2px solid var(--gold);z-index:1}
+.btn{position:relative;overflow:hidden;transition:transform .12s}.btn:active{transform:scale(.96)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;background:linear-gradient(90deg,transparent,#ffffff40,transparent);animation:shine 3.5s ease-in-out infinite;pointer-events:none}
+.btn.o::after{display:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+.ov{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:#000c;backdrop-filter:blur(6px);overflow:hidden}
+.ov.on{display:flex;animation:fadeup .25s}
+.rays{position:absolute;width:900px;height:900px;border-radius:50%;background:repeating-conic-gradient(#ffcb4526 0 9deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent);animation:spin 14s linear infinite}
+.ovc{position:relative;text-align:center;width:min(92vw,440px)}
+.ovc h2{font-size:26px}
+.ovi{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0}
+.ovi .it{width:120px;height:150px;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
+.ovi .it .e{font-size:62px}
+.ovsum{color:var(--gold);font-weight:800;margin-bottom:14px}
+.fly{position:fixed;z-index:35;font-weight:800;pointer-events:none;animation:rise 1.2s ease-out forwards}
+.sec.on{animation:fadeup .35s ease-out}
+.bal span#bal{display:inline-block;min-width:3ch;text-align:right}
 </style>
 <div class="app">
 <header class="top">
@@ -61,7 +92,15 @@ input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card2
 .hero .big{font-size:76px;line-height:1;filter:drop-shadow(0 10px 20px #0008)}
 .cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .case{background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px}
-.case .e{font-size:54px;text-align:center}
+.case{position:relative;overflow:hidden;transition:transform .15s,border-color .2s}.case:active{transform:scale(.97)}.case:hover{border-color:var(--gold)}
+.case::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,#ffffff22,transparent);animation:shine 4s ease-in-out infinite;pointer-events:none}
+.case .e{font-size:54px;text-align:center;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 8px 14px #0009)}
+.case:nth-child(2) .e{animation-delay:-.7s}.case:nth-child(3) .e{animation-delay:-1.4s}.case:nth-child(4) .e{animation-delay:-2.1s}
+.case:nth-child(4){background:linear-gradient(160deg,#3a3015,var(--card2));border-color:#6b5a22}
+.case:nth-child(3){background:linear-gradient(160deg,#2c1f3f,var(--card2))}
+.hero .big{animation:bob 3.2s ease-in-out infinite}
+.strip::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#0a1210 0,transparent 22%,transparent 78%,#0a1210 100%)}
+.strip::after{z-index:2}
 .case h3{font-size:15px}
 .case .pr{color:var(--gold);font-weight:800}
 .case .rtp{font-size:12px;color:var(--mut)}
@@ -96,7 +135,7 @@ input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card2
   <h2 style="font-size:22px;margin-bottom:14px">Апгрейд</h2>
   <div class="up">
    <div><div class="lbl">Ставка</div><div class="slot" id="upFrom">Выбери подарок из инвентаря</div></div>
-   <div class="gauge"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="#0a1210" stroke-width="18"/><circle id="arc" cx="100" cy="100" r="80" fill="none" stroke="#2fd59b" stroke-width="18" stroke-dasharray="0 503" transform="rotate(-90 100 100)"/><g id="ptr"><polygon points="100,8 92,30 108,30" fill="#ffcb45"/></g></svg><div class="pc"><span id="upPc">0%</span><small>шанс</small></div></div>
+   <div class="gauge"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="#0a1210" stroke-width="18"/><circle id="arc" cx="100" cy="100" r="80" fill="none" stroke="#2fd59b" stroke-width="18" stroke-linecap="round" style="filter:drop-shadow(0 0 6px #2fd59b)" stroke-dasharray="0 503" transform="rotate(-90 100 100)"/><g id="ptr"><polygon points="100,8 92,30 108,30" fill="#ffcb45"/></g></svg><div class="pc"><span id="upPc">0%</span><small>шанс</small></div></div>
    <div><div class="lbl">Цель</div><div class="slot" id="upTo">Выбери цель</div></div>
   </div>
   <button class="btn" id="upGo" style="margin-top:16px" disabled>Апгрейд</button>
@@ -108,6 +147,7 @@ input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card2
 <style>
 .crash{position:relative;height:260px;border-radius:20px;overflow:hidden;background:radial-gradient(90% 80% at 20% 100%,#2fd59b33,transparent),linear-gradient(#152a24,#0a1210);border:1px solid var(--line);margin-bottom:12px}
 .crash canvas{position:absolute;inset:0;width:100%;height:100%}
+.crash.shk{animation:shake .4s}.crash .m.hot{color:var(--gold)}.crash .m.fire{color:#ff4fa3}
 .crash .m{position:absolute;left:0;right:0;top:34%;text-align:center;font:800 54px Unbounded,sans-serif;text-shadow:0 4px 20px #0008}
 .crash .m.bad{color:var(--acc)}.crash .m.ok{color:var(--sup)}
 .hist{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
@@ -133,9 +173,19 @@ input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card2
 .lane.fin{background:#3f6b3a}
 .lane .mx{font-weight:800;font-size:13px;background:#0008;border-radius:8px;padding:2px 8px}
 .lane.done .mx{background:var(--sup);color:#06281c}
-.lane .car{position:absolute;top:-60px;font-size:44px;transition:top .35s ease-in}
-.lane .car.hit{top:80px}
-.cow{position:absolute;top:96px;font-size:46px;transition:transform .3s;left:50%;transform:translateX(-50%)}
+.lane{background:repeating-linear-gradient(0deg,#2f3734 0 40px,#2b3330 40px 80px)}
+.lane .car{position:absolute;left:50%;top:-70px;font-size:42px;transform:translateX(-50%) rotate(-90deg)}
+.lane .car.pass{animation:drive linear infinite}
+@keyframes drive{from{top:-70px}to{top:260px}}
+.lane .car.smash{animation:smash .35s ease-in forwards}
+@keyframes smash{to{top:86px}}
+.lane .boom{position:absolute;top:80px;left:50%;transform:translateX(-50%);font-size:58px;animation:pop .4s .3s both}
+.lane.new .mx{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.lane .bar{position:absolute;top:0;bottom:0;left:0;right:0;background:#2fd59b14}
+.road.dead{animation:shake .4s}
+.cow{position:absolute;top:96px;font-size:46px;transition:transform .3s;left:50%;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 6px 8px #0008)}
+.cow.hop{animation:hop .35s ease-out}
+@keyframes hop{50%{transform:translateX(-50%) translateY(-26px) scale(1.15)}}
 .cow.dead{transform:translateX(-50%) rotate(90deg);filter:grayscale(1)}
 </style>
 <section class="sec" id="s-cow">
@@ -154,6 +204,8 @@ input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card2
 .side .strip{height:112px}
 .side .track .it{width:70px;height:90px}
 .side .track .it .e{font-size:32px}
+.side{border-radius:18px;padding:8px;transition:box-shadow .3s,background .3s}.side.wonS{background:#2fd59b18;box-shadow:0 0 0 2px var(--sup),0 0 30px #2fd59b55}
+.vsb{text-align:center;font:800 40px Unbounded,sans-serif;color:var(--acc);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 .win{color:var(--sup)}.lose{color:var(--acc)}
 .res{text-align:center;font:800 22px Unbounded,sans-serif;min-height:30px;margin:4px 0 10px}
 </style>
@@ -194,6 +246,8 @@ nav a.on{background:var(--card2);color:var(--ink)}
  <a href="#inv" data-s="inv"><span>🎒</span>Мои</a>
 </div></nav>
 <div class="toast" id="toast"></div>
+<div class="ov" id="ov"><div class="rays"></div><div class="ovc"><h2 id="ovT">Тебе выпало</h2><div class="ovi" id="ovI"></div><div class="ovsum" id="ovSum"></div><div class="row"><button class="btn g" id="ovK">Забрать</button><button class="btn o" id="ovS">Продать</button></div></div></div>
+<canvas id="fx"></canvas>
 
 <script>
 {
@@ -217,9 +271,34 @@ const rtp=c=>{const t=Object.values(c.d).reduce((a,b)=>a+b,0);return Object.entr
 let S={bal:1000,inv:[],uid:1,crh:[]};
 try{const s=JSON.parse(localStorage.getItem('giftup')||'null');if(s&&typeof s.bal==='number')S=Object.assign(S,s)}catch(e){}
 const save=()=>{try{localStorage.setItem('giftup',JSON.stringify(S))}catch(e){}};
-const draw=()=>{$('bal').textContent=Math.floor(S.bal).toLocaleString('ru');save()};
+let shown=null,bt;
+const draw=()=>{save();const to=Math.floor(S.bal),from=shown==null?to:shown,t0=performance.now();cancelAnimationFrame(bt);
+ const st=n=>{const k=Math.min(1,(n-t0)/600),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));$('bal').textContent=v.toLocaleString('ru');shown=v;if(k<1)bt=requestAnimationFrame(st)};
+ if(to!==from){const d=to-from,b=$('bal').getBoundingClientRect();fly((d>0?'+':'')+d.toLocaleString('ru')+' ★',b.left,b.bottom+4,d>0?'#2fd59b':'#ff5a4e')}
+ bt=requestAnimationFrame(st)};
+const fly=(t,x,y,c)=>{const e=document.createElement('div');e.className='fly';e.textContent=t;e.style.left=x+'px';e.style.top=y+'px';e.style.color=c;document.body.appendChild(e);setTimeout(()=>e.remove(),1300)};
+/* confetti */
+const fx=$('fx'),fc=fx.getContext('2d');let P=[],fxOn=0;
+const fxFit=()=>{fx.width=innerWidth*devicePixelRatio;fx.height=innerHeight*devicePixelRatio};fxFit();addEventListener('resize',fxFit);
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const burst=(x,y,n=90,cols=['#ffcb45','#2fd59b','#ff5a4e','#ffffff','#a06bff','#4aa3ff'],sp=10)=>{if(RM)return;const d=devicePixelRatio;
+ for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(Math.random()*.75+.25)*sp;P.push({x:x*d,y:y*d,vx:Math.cos(a)*v*d,vy:(Math.sin(a)*v-5)*d,g:.28*d,s:(Math.random()*6+3)*d,c:cols[i%cols.length],r:Math.random()*6,vr:Math.random()*.4-.2,l:80+Math.random()*50})}
+ if(!fxOn){fxOn=1;requestAnimationFrame(fxLoop)}};
+const fxLoop=()=>{fc.clearRect(0,0,fx.width,fx.height);P=P.filter(p=>p.l-->0);
+ for(const p of P){p.vy+=p.g;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;fc.save();fc.translate(p.x,p.y);fc.rotate(p.r);fc.globalAlpha=Math.min(1,p.l/30);fc.fillStyle=p.c;fc.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);fc.restore()}
+ if(P.length)requestAnimationFrame(fxLoop);else{fxOn=0;fc.clearRect(0,0,fx.width,fx.height)}};
+const center=el=>{const b=el.getBoundingClientRect();return[b.left+b.width/2,b.top+b.height/2]};
+/* reveal */
+let revU=[];
+const reveal=(ids,uids,title)=>{revU=uids;$('ovT').textContent=title||'Тебе выпало';
+ $('ovI').innerHTML=ids.map((x,i)=>cell(x).replace('class="it','style="animation-delay:'+(i*.12)+'s" class="it')).join('');
+ const sum=ids.reduce((s,x)=>s+val(x),0);$('ovSum').textContent='На сумму '+sum+' ★';$('ovS').textContent='Продать за '+sum+' ★';
+ $('ov').classList.add('on');const best=Math.max(...ids.map(val));
+ setTimeout(()=>burst(innerWidth/2,innerHeight*.42,best>=400?180:90,best>=2000?['#ffcb45','#fff6c8','#ffb300','#ffffff']:undefined,best>=400?14:10),150)};
+$('ovK').onclick=()=>$('ov').classList.remove('on');
+$('ovS').onclick=()=>{let s=0;S.inv=S.inv.filter(x=>{if(revU.includes(x.u)){s+=val(x.id);return false}return true});S.bal+=s;draw();$('ov').classList.remove('on')};
 const pay=n=>{if(n>S.bal||n<=0){toast('Не хватает звёзд — нажми +1000');return false}S.bal-=n;draw();return true};
-const add=id=>{S.inv.push({u:S.uid++,id});save()};
+const add=id=>{const u=S.uid++;S.inv.push({u,id});save();return u};
 let tt;const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2200)};
 $('topup').onclick=()=>{S.bal+=1000;draw();toast('+1000 демо-звёзд')};
 
@@ -230,7 +309,7 @@ const spin=(el,win,d,dur,w)=>{
  const s=el.firstChild,tr=s.firstChild;
  const off=wi*w-s.clientWidth/2+w/2+(Math.random()-.5)*w*.6;
  requestAnimationFrame(()=>requestAnimationFrame(()=>{tr.style.transition=`transform ${dur}ms cubic-bezier(.1,.7,.12,1)`;tr.style.transform=`translateX(${-off}px)`}));
- return new Promise(r=>setTimeout(r,dur+150));
+ return new Promise(r=>setTimeout(()=>{tr.children[wi]&&tr.children[wi].classList.add('won');r()},dur+150));
 };
 
 /* cases */
@@ -248,9 +327,8 @@ const showCase=id=>{
   if(!pay(c.p*k))return;$('cvOpen').disabled=$('cvFast').disabled=true;
   const wins=[];for(let i=0;i<k;i++)wins.push(pickW(c.d));
   await spin($('cvSpin'),wins[0],c.d,k>1?2500:4800,88);
-  wins.forEach(add);
-  const sum=wins.reduce((s,x)=>s+val(x),0);
-  toast(k>1?`Выпало ${k} подарков на ${sum} ★`:`Выпало: ${ITEMS[wins[0]][0]} (${sum} ★)`);
+  const us=wins.map(add);
+  setTimeout(()=>reveal(wins,us),500);
   $('cvOpen').disabled=$('cvFast').disabled=false;
  };
  $('cvOpen').onclick=()=>go(1);$('cvFast').onclick=()=>go(5);
@@ -290,7 +368,10 @@ $('upGo').onclick=()=>{
  rot+=1080+(360-rot%360)+r*360;
  $('ptr').style.transform=`rotate(${rot}deg)`;
  setTimeout(()=>{
-  if(win){add(uT);toast(`Апгрейд удался: ${ITEMS[uT][0]}!`)}else toast('Не повезло — подарок сгорел');
+  const card=$('upGo').closest('.card'),[gx,gy]=center(document.querySelector('.gauge'));
+  card.style.animation='none';card.offsetWidth;
+  if(win){const t=uT,u=add(t);card.style.animation='flashG .8s';burst(gx,gy,120);setTimeout(()=>reveal([t],[u],'Апгрейд удался!'),500)}
+  else{card.style.animation='shake .45s, flashR .8s';burst(gx,gy,40,['#ff5a4e','#7a2a24','#333'],6);toast('Не повезло — подарок сгорел')}
   uF=null;uT=null;uTab='from';busy=false;drawUp();
  },3350);
 };
@@ -300,7 +381,22 @@ const cv=$('cv'),cx=cv.getContext('2d');let cr={st:'idle'};
 const fit=()=>{cv.width=cv.clientWidth*devicePixelRatio;cv.height=cv.clientHeight*devicePixelRatio};
 new ResizeObserver(()=>{fit();paint(cr.m||1,cr.t||0)}).observe(cv);
 const mAt=t=>Math.exp(t*.00016);
+const STARS=Array.from({length:50},()=>[Math.random(),Math.random(),Math.random()*1.6+.4]);
 const paint=(m,t)=>{
+ {const W=cv.width,H=cv.height,d=devicePixelRatio;cx.clearRect(0,0,W,H);cx.fillStyle='#ffffff';
+  for(const s of STARS){const x=((s[0]-t*.00004*s[2])%1+1)%1*W,y=((s[1]+t*.00002*s[2])%1)*H;cx.globalAlpha=.25+s[2]*.25;cx.beginPath();cx.arc(x,y,s[2]*d,0,7);cx.fill()}
+  cx.globalAlpha=1;if(!t)return;
+  const tm=Math.max(8000,t),mm=Math.max(2,m),X=ti=>ti/tm*W*.9,Y=mi=>H-(mi-1)/(mm-1)*H*.75-H*.08;
+  const boom=cr.st==='boom',col=boom?'#ff5a4e':'#2fd59b';
+  cx.beginPath();for(let i=0;i<=60;i++){const ti=t*i/60;i?cx.lineTo(X(ti),Y(mAt(ti))):cx.moveTo(X(ti),Y(mAt(ti)))}
+  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,col+'55');g.addColorStop(1,col+'00');
+  cx.save();cx.lineTo(X(t),H);cx.lineTo(0,H);cx.closePath();cx.fillStyle=g;cx.fill();cx.restore();
+  cx.beginPath();for(let i=0;i<=60;i++){const ti=t*i/60;i?cx.lineTo(X(ti),Y(mAt(ti))):cx.moveTo(X(ti),Y(mAt(ti)))}
+  cx.lineWidth=4*d;cx.strokeStyle=col;cx.shadowColor=col;cx.shadowBlur=14*d;cx.stroke();cx.shadowBlur=0;
+  const x=X(t),y=Y(m);cr.px=x/d;cr.py=y/d;
+  if(!boom){for(let k=0;k<14;k++){const r=(Math.random()*7+3)*d*(1-k/16);cx.globalAlpha=.8-k*.05;cx.fillStyle=k<4?'#fff3b0':k<9?'#ffb43d':'#ff5a4e';cx.beginPath();cx.arc(x-(k*5+Math.random()*4)*d,y+(k*3+Math.random()*4)*d,r,0,7);cx.fill()}cx.globalAlpha=1}
+  cx.font=`${36*d}px serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(boom?'💥':'🚀',x,y);
+  return}
  const W=cv.width,H=cv.height;cx.clearRect(0,0,W,H);if(!t)return;
  const tm=Math.max(8000,t),mm=Math.max(2,m);
  cx.lineWidth=4*devicePixelRatio;cx.strokeStyle=cr.st==='boom'?'#ff5a4e':'#2fd59b';cx.beginPath();
@@ -311,18 +407,19 @@ const paint=(m,t)=>{
 };
 const crHist=()=>{$('crHist').innerHTML=S.crh.map(v=>`<span class="${v<2?'lo':'hi'}">${v.toFixed(2)}x</span>`).join('')};
 const crEnd=(cash)=>{
- const M=$('crM');
+ const M=$('crM');{const b=cv.getBoundingClientRect();burst(b.left+(cr.px||b.width/2),b.top+(cr.py||b.height/2),90)}
  if(cash){const w=Math.floor(cr.bet*cr.m);S.bal+=w;draw();M.className='m ok';toast(`Забрал ${w} ★ на ${cr.m.toFixed(2)}x`);cr.st='cashed';$('crGo').textContent='Летит дальше…';$('crGo').disabled=true}
 };
 const loop=now=>{
  const t=now-cr.t0,m=mAt(t);
  if(m>=cr.crash){cr.m=cr.crash;cr.t=Math.log(cr.crash)/.00016;const was=cr.st;cr.st='boom';paint(cr.m,cr.t);
   $('crM').textContent=cr.crash.toFixed(2)+'x';$('crM').className='m bad';
+  {const b=cv.getBoundingClientRect();burst(b.left+(cr.px||0),b.top+(cr.py||0),110,['#ff5a4e','#ffcb45','#ff8a3d','#ffffff','#555'],11);const c=cv.parentNode;c.classList.remove('shk');c.offsetWidth;c.classList.add('shk')}
   if(was==='run')toast('Ракета взорвалась');
   S.crh.unshift(cr.crash);S.crh=S.crh.slice(0,15);save();crHist();
   $('crGo').disabled=false;$('crGo').textContent='Старт';$('crGo').className='btn g';return}
  cr.m=m;cr.t=t;paint(m,t);
- if(cr.st==='run'){$('crM').textContent=m.toFixed(2)+'x';if(cr.auto&&m>=cr.auto)crEnd(true)}
+ $('crM').style.transform=`scale(${1+Math.min(.35,(m-1)*.06)})`;if(cr.st==='run'){$('crM').className='m'+(m>=5?' fire':m>=2?' hot':'');$('crM').textContent=m.toFixed(2)+'x';if(cr.auto&&m>=cr.auto)crEnd(true)}
  else $('crM').textContent=m.toFixed(2)+'x';
  requestAnimationFrame(loop);
 };
@@ -342,7 +439,10 @@ const mult=(p,k)=>.97/Math.pow(1-p,k);
 const road=()=>{
  const p=+$('cwDiff').value;
  let h=`<div class="lane side" id="l0">${cw.pos===0||cw.st==='idle'?'<div class="cow" id="cowE">🐄</div>':''}</div>`;
- for(let k=1;k<=LN;k++)h+=`<div class="lane ${k===LN?'fin':''} ${cw.pos>=k?'done':''}" id="l${k}"><div class="car">🚗</div>${cw.pos===k?'<div class="cow" id="cowE">🐄</div>':''}<span class="mx">${mult(p,k).toFixed(2)}x</span></div>`;
+ const CARS=['🚗','🚕','🚙','🚌','🚓','🚚'];
+ for(let k=1;k<=LN;k++){const dead=cw.st==='dead'&&cw.pos===k,ahead=!(cw.pos>=k);
+  const car=dead?`<div class="car smash">${CARS[k%6]}</div><div class="boom">💥</div>`:ahead&&k<LN?`<div class="car pass" style="animation-duration:${(1.1+((k*37)%10)/10).toFixed(2)}s;animation-delay:-${((k*53)%17)/10}s">${CARS[k%6]}</div>`:'';
+  h+=`<div class="lane ${k===LN?'fin':''} ${cw.pos>=k&&!dead?'done':''} ${cw.pos===k&&!dead?'new':''}" id="l${k}">${cw.pos>=k&&!dead?'<div class="bar"></div>':''}${car}${cw.pos===k?`<div class="cow ${dead?'dead':'hop'}" id="cowE">🐄</div>`:''}<span class="mx">${mult(p,k).toFixed(2)}x</span></div>`}
  $('road').innerHTML=h;
 };
 const cwBtns=()=>{
@@ -360,15 +460,15 @@ $('cwGo').onclick=()=>{
  }
  const k=cw.pos+1;
  if(Math.random()<cw.p){
-  cw.pos=k;cw.st='dead';road();const l=$('l'+k);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{l.querySelector('.car').classList.add('hit');setTimeout(()=>$('cowE')&&$('cowE').classList.add('dead'),300)}));
+  cw.pos=k;cw.st='dead';road();$('l'+k).scrollIntoView({inline:'center',block:'nearest'});
+  setTimeout(()=>{const r=$('road');r.classList.remove('dead');r.offsetWidth;r.classList.add('dead');const[x,y]=center($('l'+k));burst(x,y,50,['#ff5a4e','#ffcb45','#fff','#444'],8)},330);
   toast('Коровку сбили');cwBtns();return;
  }
  cw.pos=k;road();$('l'+k).scrollIntoView({inline:'center',block:'nearest'});
  if(k===LN){cashCow();return}
  cwBtns();
 };
-const cashCow=()=>{const w=Math.floor(cw.bet*mult(cw.p,cw.pos));S.bal+=w;draw();toast(`Коровка дошла: +${w} ★`);cw.st='done';cwBtns()};
+const cashCow=()=>{const w=Math.floor(cw.bet*mult(cw.p,cw.pos));S.bal+=w;draw();{const[x,y]=center($('cowE')||$('road'));burst(x,y,cw.pos===LN?200:100)}toast(`Коровка дошла: +${w} ★`);cw.st='done';cwBtns()};
 $('cwCash').onclick=()=>{if(cw.st==='run'&&cw.pos)cashCow()};
 road();cwBtns();
 
@@ -382,6 +482,8 @@ $('pvGo').onclick=async()=>{
  if(!pay(c.p*R))return;$('pvGo').disabled=true;
  $('pvName').textContent=NAMES[Math.random()*NAMES.length|0];$('pvRes').textContent='Батл…';$('pvRes').className='res';
  let A=[],B=[];$('pvA').textContent=$('pvB').textContent='0 ★';
+ const sA=$('pvSA').parentNode,sB=$('pvSB').parentNode;sA.classList.remove('wonS');sB.classList.remove('wonS');
+ $('pvRes').innerHTML='<div class="vsb">VS</div>';await new Promise(r=>setTimeout(r,700));$('pvRes').textContent='Батл…';
  for(let r=0;r<R;r++){
   const a=pickW(c.d),b=pickW(c.d);
   await Promise.all([spin($('pvSA'),a,c.d,3200,78),spin($('pvSB'),b,c.d,3200,78)]);
@@ -389,7 +491,9 @@ $('pvGo').onclick=async()=>{
   $('pvA').textContent=A.reduce((s,x)=>s+val(x),0)+' ★';$('pvB').textContent=B.reduce((s,x)=>s+val(x),0)+' ★';
  }
  const sa=A.reduce((s,x)=>s+val(x),0),sb=B.reduce((s,x)=>s+val(x),0);
- if(sa>sb){A.concat(B).forEach(add);$('pvRes').textContent=`Победа! +${sa+sb} ★ подарками`;$('pvRes').className='res win'}
+ if(sa>sb){const all=A.concat(B),us=all.map(add);sA.classList.add('wonS');$('pvRes').textContent=`Победа! +${sa+sb} ★ подарками`;$('pvRes').className='res win';setTimeout(()=>reveal(all,us,'Ты забрал всё!'),700)}
+ else if(sa<sb){sB.classList.add('wonS');$('pvRes').textContent='Поражение';$('pvRes').className='res lose'}
+ else if(false){}
  else if(sa<sb){$('pvRes').textContent='Поражение';$('pvRes').className='res lose'}
  else{A.forEach(add);$('pvRes').textContent='Ничья — каждый при своём'}
  $('pvGo').disabled=false;
