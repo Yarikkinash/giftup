@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GiftUP демо</title>
+<meta name="claude:search" content="Демо мини-приложения в стиле Telegram кейс-ботов: кейсы с подарками, апгрейд, краш-игра Ракетка, Коровка (перейди дорогу), PvP кейс-батл и инвентарь. Всё на демо-звёздах без реальных денег, тёмный игровой интерфейс с нижней навигацией как у мини-аппа.">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1a17;--card:#17262180;--card2:#1d302a;--line:#2a443b;--ink:#eef6f2;--acc:#ff5a4e;--sup:#2fd59b;--gold:#ffcb45}
+:root{--mut:#93aba1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;border-radius:14px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{max-width:520px;margin:0 auto;min-height:100vh;padding:0 14px 110px}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 0;background:var(--bg)}
+.logo{font:800 22px Unbounded,sans-serif;letter-spacing:-.5px}.logo b{color:var(--acc)}
+.bal{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:0 6px 0 12px;font-weight:800}
+.bal .st{color:var(--gold)}
+.plus{background:var(--acc);color:#fff;min-height:34px;padding:0 12px;border-radius:10px;font-weight:800}
+.demo{font-size:13px;color:var(--mut);margin:0 0 12px}
+.btn{background:var(--acc);color:#fff;font-weight:800;padding:0 18px;width:100%;font-size:17px}
+.btn.g{background:var(--sup);color:#06281c}
+.btn.o{background:var(--card2);border:1px solid var(--line)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.card{background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px}
+.lbl{font-size:13px;color:var(--mut);margin-bottom:6px}
+.it{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;background:#0c1512;border:1px solid var(--line);padding:8px 4px;text-align:center}
+.it .e{font-size:38px;line-height:1.1}
+.it .n{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.it .v{font-size:12px;color:var(--gold);font-weight:800}
+.it .p{position:absolute;top:4px;right:6px;font-size:10px;color:var(--mut)}
+.r1{border-bottom:3px solid #8aa39a}.r2{border-bottom:3px solid #4aa3ff}.r3{border-bottom:3px solid #a06bff}.r4{border-bottom:3px solid #ff4fa3}.r5{border-bottom:3px solid var(--gold);background:linear-gradient(#2a2410,#0c1512)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.sel{outline:2px solid var(--sup)}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--sup);padding:10px 16px;border-radius:14px;font-weight:800;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+</style>
+<div class="app">
+<header class="top">
+ <div class="logo">Gift<b>UP</b></div>
+ <div class="bal"><span class="st">★</span><span id="bal">0</span><button class="plus" id="topup" aria-label="Добавить демо-звёзды">+1000</button></div>
+</header>
+<p class="demo">Демо: звёзды ненастоящие, пополнения и вывода нет. Шансы открыты.</p>
+
+<style>
+.hero{border-radius:24px;padding:22px 18px;margin-bottom:16px;background:radial-gradient(120% 90% at 85% 10%,#ff5a4e55,transparent 60%),linear-gradient(160deg,#1f3a31,#12221d);border:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.hero h1{font-size:30px}.hero p{margin:8px 0 0;color:var(--mut)}
+.hero .big{font-size:76px;line-height:1;filter:drop-shadow(0 10px 20px #0008)}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.case{background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.case .e{font-size:54px;text-align:center}
+.case h3{font-size:15px}
+.case .pr{color:var(--gold);font-weight:800}
+.case .rtp{font-size:12px;color:var(--mut)}
+.strip{position:relative;overflow:hidden;border-radius:16px;background:#0a1210;border:1px solid var(--line);height:122px;margin:6px 0 14px}
+.strip::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.track{display:flex;padding:10px 0;will-change:transform}
+.track .it{flex:none;width:80px;margin:0 4px;height:100px}
+.sec{display:none}.sec.on{display:block}
+</style>
+<section class="sec" id="s-cases">
+ <div class="hero"><div><h1>Кейсы</h1><p>Открывай, собирай подарки, апгрейдь их в редкие.</p></div><div class="big">🎁</div></div>
+ <div id="caseView"></div>
+ <div class="cases" id="caseList"></div>
+</section>
+
+<style>
+.up{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.slot{min-height:132px;border:2px dashed var(--line);border-radius:18px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:14px;text-align:center;padding:6px}
+.slot .it{width:100%;border:0;background:transparent}
+.gauge{width:150px;height:150px;position:relative}
+.gauge svg{width:100%;height:100%}
+.gauge .pc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 24px Unbounded,sans-serif}
+.gauge .pc small{font:600 12px Manrope,sans-serif;color:var(--mut)}
+#ptr{transform-origin:100px 100px;transition:transform 3.2s cubic-bezier(.15,.75,.15,1)}
+.tabs{display:flex;gap:6px;margin:10px 0}
+.tabs button{flex:1;background:#0c1512;border:1px solid var(--line);min-height:38px;font-size:14px;font-weight:700}
+.tabs button.on{background:var(--sup);color:#06281c;border-color:var(--sup)}
+.pick{max-height:300px;overflow:auto;padding:2px}
+</style>
+<section class="sec" id="s-upgrade">
+ <div class="card">
+  <h2 style="font-size:22px;margin-bottom:14px">Апгрейд</h2>
+  <div class="up">
+   <div><div class="lbl">Ставка</div><div class="slot" id="upFrom">Выбери подарок из инвентаря</div></div>
+   <div class="gauge"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="#0a1210" stroke-width="18"/><circle id="arc" cx="100" cy="100" r="80" fill="none" stroke="#2fd59b" stroke-width="18" stroke-dasharray="0 503" transform="rotate(-90 100 100)"/><g id="ptr"><polygon points="100,8 92,30 108,30" fill="#ffcb45"/></g></svg><div class="pc"><span id="upPc">0%</span><small>шанс</small></div></div>
+   <div><div class="lbl">Цель</div><div class="slot" id="upTo">Выбери цель</div></div>
+  </div>
+  <button class="btn" id="upGo" style="margin-top:16px" disabled>Апгрейд</button>
+ </div>
+ <div class="tabs" role="tablist"><button id="tFrom" class="on">Мои подарки</button><button id="tTo">Цели</button></div>
+ <div class="pick"><div class="grid" id="upPick"></div></div>
+</section>
+
+<style>
+.crash{position:relative;height:260px;border-radius:20px;overflow:hidden;background:radial-gradient(90% 80% at 20% 100%,#2fd59b33,transparent),linear-gradient(#152a24,#0a1210);border:1px solid var(--line);margin-bottom:12px}
+.crash canvas{position:absolute;inset:0;width:100%;height:100%}
+.crash .m{position:absolute;left:0;right:0;top:34%;text-align:center;font:800 54px Unbounded,sans-serif;text-shadow:0 4px 20px #0008}
+.crash .m.bad{color:var(--acc)}.crash .m.ok{color:var(--sup)}
+.hist{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.hist span{flex:none;font-weight:800;font-size:13px;padding:4px 10px;border-radius:10px;background:var(--card2)}
+.hist .lo{color:var(--acc)}.hist .hi{color:var(--sup)}
+.chips{display:flex;gap:6px;margin-top:8px}.chips button{flex:1;min-height:36px;background:#0c1512;border:1px solid var(--line);font-size:14px;font-weight:700}
+</style>
+<section class="sec" id="s-rocket">
+ <h2 style="font-size:22px;margin-bottom:12px">Ракетка</h2>
+ <div class="hist" id="crHist"></div>
+ <div class="crash"><canvas id="cv"></canvas><div class="m" id="crM">1.00x</div></div>
+ <div class="card">
+  <div class="row"><label><div class="lbl">Ставка ★</div><input id="crBet" type="number" min="1" value="50" inputmode="numeric"></label><label><div class="lbl">Автовывод x</div><input id="crAuto" type="number" min="1.01" step="0.01" placeholder="выкл."></label></div>
+  <div class="chips"><button data-k="crBet" data-m="0.5">½</button><button data-k="crBet" data-m="2">×2</button><button data-k="crBet" data-a="100">100</button><button data-k="crBet" data-a="500">500</button></div>
+  <button class="btn g" id="crGo" style="margin-top:12px">Старт</button>
+ </div>
+</section>
+
+<style>
+.road{display:flex;overflow-x:auto;border-radius:20px;border:1px solid var(--line);background:#2b3330;margin-bottom:12px;scroll-behavior:smooth}
+.lane{flex:none;width:86px;height:250px;position:relative;border-right:2px dashed #ffffff30;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:10px}
+.lane.side{background:#3f6b3a;border-right:0;width:80px}
+.lane.fin{background:#3f6b3a}
+.lane .mx{font-weight:800;font-size:13px;background:#0008;border-radius:8px;padding:2px 8px}
+.lane.done .mx{background:var(--sup);color:#06281c}
+.lane .car{position:absolute;top:-60px;font-size:44px;transition:top .35s ease-in}
+.lane .car.hit{top:80px}
+.cow{position:absolute;top:96px;font-size:46px;transition:transform .3s;left:50%;transform:translateX(-50%)}
+.cow.dead{transform:translateX(-50%) rotate(90deg);filter:grayscale(1)}
+</style>
+<section class="sec" id="s-cow">
+ <h2 style="font-size:22px;margin-bottom:12px">Коровка</h2>
+ <div class="road" id="road"></div>
+ <div class="card">
+  <div class="row"><label><div class="lbl">Ставка ★</div><input id="cwBet" type="number" min="1" value="50" inputmode="numeric"></label><label><div class="lbl">Сложность</div><select id="cwDiff"><option value="0.08">Лёгкая</option><option value="0.18" selected>Средняя</option><option value="0.3">Сложная</option><option value="0.45">Хардкор</option></select></label></div>
+  <div class="chips"><button data-k="cwBet" data-m="0.5">½</button><button data-k="cwBet" data-m="2">×2</button><button data-k="cwBet" data-a="100">100</button><button data-k="cwBet" data-a="500">500</button></div>
+  <div class="row" style="margin-top:12px"><button class="btn g" id="cwGo">Играть</button><button class="btn" id="cwCash" disabled>Забрать</button></div>
+ </div>
+</section>
+
+<style>
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.side h3{font-size:14px;margin-bottom:4px;display:flex;justify-content:space-between}
+.side .strip{height:112px}
+.side .track .it{width:70px;height:90px}
+.side .track .it .e{font-size:32px}
+.win{color:var(--sup)}.lose{color:var(--acc)}
+.res{text-align:center;font:800 22px Unbounded,sans-serif;min-height:30px;margin:4px 0 10px}
+</style>
+<section class="sec" id="s-pvp">
+ <h2 style="font-size:22px;margin-bottom:12px">PvP кейс-батл</h2>
+ <div class="card">
+  <div class="row"><label><div class="lbl">Кейс</div><select id="pvCase"></select></label><label><div class="lbl">Раундов</div><select id="pvR"><option>1</option><option selected>2</option><option>3</option></select></label></div>
+  <p class="lbl" id="pvCost" style="margin:10px 0"></p>
+  <button class="btn" id="pvGo">Найти соперника</button>
+ </div>
+ <div class="res" id="pvRes"></div>
+ <div class="vs">
+  <div class="side"><h3><span>Ты</span><span id="pvA" class="st">0 ★</span></h3><div id="pvSA"></div></div>
+  <div class="side"><h3><span id="pvName">Соперник</span><span id="pvB">0 ★</span></h3><div id="pvSB"></div></div>
+ </div>
+</section>
+
+<section class="sec" id="s-inv">
+ <div class="row" style="margin-bottom:12px"><h2 style="font-size:22px">Инвентарь</h2><button class="btn o" id="sellAll" style="flex:none;width:auto">Продать всё</button></div>
+ <p class="lbl" id="invSum"></p>
+ <div class="grid" id="invGrid"></div>
+</section>
+</div>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;justify-content:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+nav div{display:flex;gap:4px;background:#1b2c26;border:1px solid var(--line);border-radius:22px;padding:5px;max-width:520px;width:100%}
+nav a{flex:1;text-align:center;text-decoration:none;color:var(--mut);font-weight:700;font-size:12px;padding:6px 2px;border-radius:16px;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav a span{font-size:18px}
+nav a.on{background:var(--card2);color:var(--ink)}
+</style>
+<nav><div>
+ <a href="#cases" data-s="cases"><span>🎁</span>Кейсы</a>
+ <a href="#upgrade" data-s="upgrade"><span>⬆</span>Апгрейд</a>
+ <a href="#rocket" data-s="rocket"><span>🚀</span>Ракетка</a>
+ <a href="#cow" data-s="cow"><span>🐄</span>Коровка</a>
+ <a href="#pvp" data-s="pvp"><span>⚔</span>PvP</a>
+ <a href="#inv" data-s="inv"><span>🎒</span>Мои</a>
+</div></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ITEMS={
+ bear:['Мишка','🧸',15],heart:['Сердце','💝',15],rose:['Роза','🌹',25],cake:['Торт','🎂',50],flowers:['Букет','💐',50],
+ rocket:['Ракета','🚀',50],champ:['Шампанское','🍾',50],trophy:['Кубок','🏆',100],ring:['Кольцо','💍',100],gem:['Алмаз','💎',100],
+ peach:['Персик','🍑',400],cat:['Чёрный кот','🐈‍⬛',700],cap:['Кепка','🧢',900],potion:['Зелье','🧪',1500],watch:['Часы','⌚',2500],
+ frog:['Лягушка','🐸',3000],crown:['Корона','👑',6000]};
+const CASES=[
+ {id:'start',n:'Старт',e:'📦',p:25,d:{bear:42,heart:30,rose:16,cake:8,ring:3.5,peach:.5}},
+ {id:'party',n:'Праздник',e:'🎉',p:100,d:{rose:25,cake:25,champ:20,rocket:13,trophy:9,peach:5,cat:2.2,cap:.8}},
+ {id:'lux',n:'Люкс',e:'💼',p:250,d:{trophy:30,gem:28,ring:16,peach:15,cat:6,cap:3.5,potion:1.2,watch:.3}},
+ {id:'legend',n:'Легенда',e:'👑',p:500,d:{trophy:27,gem:20,peach:20,cat:16,cap:9,potion:4.5,watch:2.5,frog:.8,crown:.2}}];
+const rar=v=>v<30?1:v<100?2:v<500?3:v<2000?4:5;
+const val=id=>ITEMS[id][2];
+const cell=(id,extra='')=>{const[n,e,v]=ITEMS[id];return `<div class="it r${rar(v)}">${extra}<div class="e">${e}</div><div class="n">${n}</div><div class="v">${v} ★</div></div>`};
+const pickW=d=>{const t=Object.values(d).reduce((a,b)=>a+b,0);let r=Math.random()*t;for(const k in d){r-=d[k];if(r<=0)return k}return Object.keys(d)[0]};
+const rtp=c=>{const t=Object.values(c.d).reduce((a,b)=>a+b,0);return Object.entries(c.d).reduce((s,[k,w])=>s+val(k)*w/t,0)/c.p};
+
+let S={bal:1000,inv:[],uid:1,crh:[]};
+try{const s=JSON.parse(localStorage.getItem('giftup')||'null');if(s&&typeof s.bal==='number')S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem('giftup',JSON.stringify(S))}catch(e){}};
+const draw=()=>{$('bal').textContent=Math.floor(S.bal).toLocaleString('ru');save()};
+const pay=n=>{if(n>S.bal||n<=0){toast('Не хватает звёзд — нажми +1000');return false}S.bal-=n;draw();return true};
+const add=id=>{S.inv.push({u:S.uid++,id});save()};
+let tt;const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2200)};
+$('topup').onclick=()=>{S.bal+=1000;draw();toast('+1000 демо-звёзд')};
+
+/* spinner */
+const spin=(el,win,d,dur,w)=>{
+ const n=46,wi=38,arr=[];for(let i=0;i<n;i++)arr.push(i===wi?win:pickW(d));
+ el.innerHTML='<div class="strip"><div class="track">'+arr.map(x=>cell(x)).join('')+'</div></div>';
+ const s=el.firstChild,tr=s.firstChild;
+ const off=wi*w-s.clientWidth/2+w/2+(Math.random()-.5)*w*.6;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{tr.style.transition=`transform ${dur}ms cubic-bezier(.1,.7,.12,1)`;tr.style.transform=`translateX(${-off}px)`}));
+ return new Promise(r=>setTimeout(r,dur+150));
+};
+
+/* cases */
+$('caseList').innerHTML=CASES.map(c=>`<button class="case" data-c="${c.id}"><div class="e">${c.e}</div><h3>${c.n}</h3><span class="pr">${c.p} ★</span><span class="rtp">Возврат ~${Math.round(rtp(c)*100)}%</span></button>`).join('');
+const showCase=id=>{
+ const c=CASES.find(x=>x.id===id),t=Object.values(c.d).reduce((a,b)=>a+b,0);
+ $('caseView').innerHTML=`<div class="card"><div class="row"><h2 style="font-size:20px">${c.e} ${c.n}</h2><button class="btn o" id="cvBack" style="flex:none;width:auto">Назад</button></div>
+ <div id="cvSpin"><div class="strip"></div></div>
+ <div class="row"><button class="btn" id="cvOpen">Открыть за ${c.p} ★</button><button class="btn o" id="cvFast" style="flex:none;width:auto">×5</button></div>
+ <div class="lbl" style="margin-top:14px">Что может выпасть</div>
+ <div class="grid">${Object.entries(c.d).sort((a,b)=>val(b[0])-val(a[0])).map(([k,w])=>cell(k,`<span class="p">${(w/t*100).toFixed(w/t<.01?1:0)}%</span>`)).join('')}</div></div>`;
+ $('caseList').style.display='none';
+ $('cvBack').onclick=()=>{$('caseView').innerHTML='';$('caseList').style.display=''};
+ const go=async k=>{
+  if(!pay(c.p*k))return;$('cvOpen').disabled=$('cvFast').disabled=true;
+  const wins=[];for(let i=0;i<k;i++)wins.push(pickW(c.d));
+  await spin($('cvSpin'),wins[0],c.d,k>1?2500:4800,88);
+  wins.forEach(add);
+  const sum=wins.reduce((s,x)=>s+val(x),0);
+  toast(k>1?`Выпало ${k} подарков на ${sum} ★`:`Выпало: ${ITEMS[wins[0]][0]} (${sum} ★)`);
+  $('cvOpen').disabled=$('cvFast').disabled=false;
+ };
+ $('cvOpen').onclick=()=>go(1);$('cvFast').onclick=()=>go(5);
+};
+$('caseList').onclick=e=>{const b=e.target.closest('[data-c]');if(b)showCase(b.dataset.c)};
+
+/* upgrade */
+let uF=null,uT=null,uTab='from',busy=false;
+const C=2*Math.PI*80;
+const chance=()=>uF&&uT?Math.min(.9,val(uF.id)/val(uT)*.95):0;
+const drawUp=()=>{
+ $('upFrom').innerHTML=uF?cell(uF.id):'Выбери подарок из инвентаря';
+ $('upTo').innerHTML=uT?cell(uT):'Выбери цель';
+ const ch=chance();$('upPc').textContent=(ch*100).toFixed(1)+'%';
+ $('arc').setAttribute('stroke-dasharray',`${ch*C} ${C}`);
+ $('upGo').disabled=!ch||busy;
+ $('tFrom').classList.toggle('on',uTab==='from');$('tTo').classList.toggle('on',uTab==='to');
+ if(uTab==='from'){
+  $('upPick').innerHTML=S.inv.length?S.inv.slice().sort((a,b)=>val(b.id)-val(a.id)).map(x=>`<button class="it r${rar(val(x.id))} ${uF&&uF.u===x.u?'sel':''}" data-u="${x.u}" style="padding:8px 4px">${cell(x.id).replace(/^<div class="it [^"]*">|<\/div>$/g,'')}</button>`).join(''):'<p class="lbl">Инвентарь пуст — открой пару кейсов.</p>';
+ }else{
+  const min=uF?val(uF.id):0;
+  $('upPick').innerHTML=Object.keys(ITEMS).filter(k=>val(k)>min).sort((a,b)=>val(a)-val(b)).map(k=>`<button class="it r${rar(val(k))} ${uT===k?'sel':''}" data-t="${k}" style="padding:8px 4px">${cell(k).replace(/^<div class="it [^"]*">|<\/div>$/g,'')}</button>`).join('')||'<p class="lbl">Дороже уже нечего.</p>';
+ }
+};
+$('tFrom').onclick=()=>{uTab='from';drawUp()};$('tTo').onclick=()=>{uTab='to';drawUp()};
+$('upPick').onclick=e=>{
+ if(busy)return;const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.u){uF=S.inv.find(x=>x.u==b.dataset.u);if(uT&&val(uT)<=val(uF.id))uT=null;uTab='to'}
+ else uT=b.dataset.t;
+ drawUp();
+};
+let rot=0;
+$('upGo').onclick=()=>{
+ const ch=chance();if(!ch||busy)return;busy=true;$('upGo').disabled=true;
+ const r=Math.random(),win=r<ch;
+ S.inv=S.inv.filter(x=>x.u!==uF.u);save();
+ rot+=1080+(360-rot%360)+r*360;
+ $('ptr').style.transform=`rotate(${rot}deg)`;
+ setTimeout(()=>{
+  if(win){add(uT);toast(`Апгрейд удался: ${ITEMS[uT][0]}!`)}else toast('Не повезло — подарок сгорел');
+  uF=null;uT=null;uTab='from';busy=false;drawUp();
+ },3350);
+};
+
+/* rocket */
+const cv=$('cv'),cx=cv.getContext('2d');let cr={st:'idle'};
+const fit=()=>{cv.width=cv.clientWidth*devicePixelRatio;cv.height=cv.clientHeight*devicePixelRatio};
+new ResizeObserver(()=>{fit();paint(cr.m||1,cr.t||0)}).observe(cv);
+const mAt=t=>Math.exp(t*.00016);
+const paint=(m,t)=>{
+ const W=cv.width,H=cv.height;cx.clearRect(0,0,W,H);if(!t)return;
+ const tm=Math.max(8000,t),mm=Math.max(2,m);
+ cx.lineWidth=4*devicePixelRatio;cx.strokeStyle=cr.st==='boom'?'#ff5a4e':'#2fd59b';cx.beginPath();
+ for(let i=0;i<=60;i++){const ti=t*i/60,x=ti/tm*W*.9,y=H-(mAt(ti)-1)/(mm-1)*H*.75-H*.08;i?cx.lineTo(x,y):cx.moveTo(x,y)}
+ cx.stroke();
+ const x=t/tm*W*.9,y=H-(m-1)/(mm-1)*H*.75-H*.08;
+ cx.font=`${34*devicePixelRatio}px serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(cr.st==='boom'?'💥':'🚀',x,y);
+};
+const crHist=()=>{$('crHist').innerHTML=S.crh.map(v=>`<span class="${v<2?'lo':'hi'}">${v.toFixed(2)}x</span>`).join('')};
+const crEnd=(cash)=>{
+ const M=$('crM');
+ if(cash){const w=Math.floor(cr.bet*cr.m);S.bal+=w;draw();M.className='m ok';toast(`Забрал ${w} ★ на ${cr.m.toFixed(2)}x`);cr.st='cashed';$('crGo').textContent='Летит дальше…';$('crGo').disabled=true}
+};
+const loop=now=>{
+ const t=now-cr.t0,m=mAt(t);
+ if(m>=cr.crash){cr.m=cr.crash;cr.t=Math.log(cr.crash)/.00016;const was=cr.st;cr.st='boom';paint(cr.m,cr.t);
+  $('crM').textContent=cr.crash.toFixed(2)+'x';$('crM').className='m bad';
+  if(was==='run')toast('Ракета взорвалась');
+  S.crh.unshift(cr.crash);S.crh=S.crh.slice(0,15);save();crHist();
+  $('crGo').disabled=false;$('crGo').textContent='Старт';$('crGo').className='btn g';return}
+ cr.m=m;cr.t=t;paint(m,t);
+ if(cr.st==='run'){$('crM').textContent=m.toFixed(2)+'x';if(cr.auto&&m>=cr.auto)crEnd(true)}
+ else $('crM').textContent=m.toFixed(2)+'x';
+ requestAnimationFrame(loop);
+};
+$('crGo').onclick=()=>{
+ if(cr.st==='run'){crEnd(true);return}
+ const bet=Math.floor(+$('crBet').value);if(!pay(bet))return;
+ const u=Math.random();
+ cr={st:'run',bet,auto:+$('crAuto').value>1?+$('crAuto').value:0,crash:Math.max(1,Math.floor(97/(1-u))/100),t0:performance.now()};
+ $('crM').className='m';$('crGo').textContent='Забрать';$('crGo').className='btn';
+ requestAnimationFrame(loop);
+};
+crHist();
+
+/* cow */
+const LN=10;let cw={st:'idle'};
+const mult=(p,k)=>.97/Math.pow(1-p,k);
+const road=()=>{
+ const p=+$('cwDiff').value;
+ let h=`<div class="lane side" id="l0">${cw.pos===0||cw.st==='idle'?'<div class="cow" id="cowE">🐄</div>':''}</div>`;
+ for(let k=1;k<=LN;k++)h+=`<div class="lane ${k===LN?'fin':''} ${cw.pos>=k?'done':''}" id="l${k}"><div class="car">🚗</div>${cw.pos===k?'<div class="cow" id="cowE">🐄</div>':''}<span class="mx">${mult(p,k).toFixed(2)}x</span></div>`;
+ $('road').innerHTML=h;
+};
+const cwBtns=()=>{
+ const run=cw.st==='run';
+ $('cwGo').textContent=run?'Вперёд':'Играть';
+ $('cwCash').disabled=!run||!cw.pos;
+ $('cwCash').textContent=run&&cw.pos?`Забрать ${Math.floor(cw.bet*mult(cw.p,cw.pos))} ★`:'Забрать';
+ $('cwDiff').disabled=$('cwBet').disabled=run;
+};
+$('cwDiff').onchange=road;
+$('cwGo').onclick=()=>{
+ if(cw.st!=='run'){
+  const bet=Math.floor(+$('cwBet').value);if(!pay(bet))return;
+  cw={st:'run',bet,p:+$('cwDiff').value,pos:0};road();cwBtns();return;
+ }
+ const k=cw.pos+1;
+ if(Math.random()<cw.p){
+  cw.pos=k;cw.st='dead';road();const l=$('l'+k);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{l.querySelector('.car').classList.add('hit');setTimeout(()=>$('cowE')&&$('cowE').classList.add('dead'),300)}));
+  toast('Коровку сбили');cwBtns();return;
+ }
+ cw.pos=k;road();$('l'+k).scrollIntoView({inline:'center',block:'nearest'});
+ if(k===LN){cashCow();return}
+ cwBtns();
+};
+const cashCow=()=>{const w=Math.floor(cw.bet*mult(cw.p,cw.pos));S.bal+=w;draw();toast(`Коровка дошла: +${w} ★`);cw.st='done';cwBtns()};
+$('cwCash').onclick=()=>{if(cw.st==='run'&&cw.pos)cashCow()};
+road();cwBtns();
+
+/* pvp */
+const NAMES=['Дима','Влад','Саня','Макс','Артём','Никита','Егор','Кирилл'];
+$('pvCase').innerHTML=CASES.map(c=>`<option value="${c.id}">${c.n} — ${c.p} ★</option>`).join('');
+const pvCost=()=>{const c=CASES.find(x=>x.id===$('pvCase').value);$('pvCost').textContent=`Вход: ${c.p*+$('pvR').value} ★. Победитель забирает все подарки обоих.`};
+$('pvCase').onchange=$('pvR').onchange=pvCost;pvCost();
+$('pvGo').onclick=async()=>{
+ const c=CASES.find(x=>x.id===$('pvCase').value),R=+$('pvR').value;
+ if(!pay(c.p*R))return;$('pvGo').disabled=true;
+ $('pvName').textContent=NAMES[Math.random()*NAMES.length|0];$('pvRes').textContent='Батл…';$('pvRes').className='res';
+ let A=[],B=[];$('pvA').textContent=$('pvB').textContent='0 ★';
+ for(let r=0;r<R;r++){
+  const a=pickW(c.d),b=pickW(c.d);
+  await Promise.all([spin($('pvSA'),a,c.d,3200,78),spin($('pvSB'),b,c.d,3200,78)]);
+  A.push(a);B.push(b);
+  $('pvA').textContent=A.reduce((s,x)=>s+val(x),0)+' ★';$('pvB').textContent=B.reduce((s,x)=>s+val(x),0)+' ★';
+ }
+ const sa=A.reduce((s,x)=>s+val(x),0),sb=B.reduce((s,x)=>s+val(x),0);
+ if(sa>sb){A.concat(B).forEach(add);$('pvRes').textContent=`Победа! +${sa+sb} ★ подарками`;$('pvRes').className='res win'}
+ else if(sa<sb){$('pvRes').textContent='Поражение';$('pvRes').className='res lose'}
+ else{A.forEach(add);$('pvRes').textContent='Ничья — каждый при своём'}
+ $('pvGo').disabled=false;
+};
+
+/* inventory */
+const drawInv=()=>{
+ const sum=S.inv.reduce((s,x)=>s+val(x.id),0);
+ $('invSum').textContent=`${S.inv.length} подарков на ${sum} ★`;
+ $('invGrid').innerHTML=S.inv.length?S.inv.slice().sort((a,b)=>val(b.id)-val(a.id)).map(x=>`<div>${cell(x.id)}<button class="btn o" data-sell="${x.u}" style="margin-top:4px;min-height:36px;font-size:13px">Продать</button></div>`).join(''):'<p class="lbl">Пусто. Открой кейс.</p>';
+};
+$('invGrid').onclick=e=>{const b=e.target.closest('[data-sell]');if(!b)return;const x=S.inv.find(i=>i.u==b.dataset.sell);if(!x)return;S.inv=S.inv.filter(i=>i!==x);S.bal+=val(x.id);draw();drawInv();toast(`+${val(x.id)} ★`)};
+$('sellAll').onclick=()=>{const s=S.inv.reduce((a,x)=>a+val(x.id),0);if(!s)return;S.inv=[];S.bal+=s;draw();drawInv();toast(`Продано на ${s} ★`)};
+
+/* chips */
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{const i=$(b.dataset.k);if(i.disabled)return;i.value=b.dataset.m?Math.max(1,Math.floor(+i.value*+b.dataset.m)):b.dataset.a});
+
+/* routing */
+const SECS=['cases','upgrade','rocket','cow','pvp','inv'];
+const route=()=>{
+ const h=location.hash.slice(1),s=SECS.includes(h)?h:'cases';
+ SECS.forEach(x=>$('s-'+x).classList.toggle('on',x===s));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.s===s));
+ if(s==='upgrade'&&!busy)drawUp();if(s==='inv')drawInv();if(s==='rocket')fit(),paint(cr.m||1,cr.t||0);
+ scrollTo(0,0);
+};
+addEventListener('hashchange',route);route();draw();
+try{const tg=window.Telegram&&Telegram.WebApp;if(tg){tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#0f1a17');tg.setBackgroundColor&&tg.setBackgroundColor('#0f1a17')}}catch(e){}
+}
+</script>
+</body>
+</html>
