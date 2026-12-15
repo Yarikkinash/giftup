@@ -555,6 +555,10 @@ body[data-bg="cases"] #bg .b1{transform:translate(85vw,12vh) scale(1.1)}body[dat
 body[data-bg="bonus"] #bg .b1{transform:translate(50vw,-2vh) scale(1.25)}body[data-bg="bonus"] #bg .b2{transform:translate(85vw,75vh)}body[data-bg="bonus"] #bg .b3{transform:translate(8vw,70vh)}body[data-bg="bonus"] #bg u{transform:translateX(-12%)}
 body[data-bg="inv"] #bg .b1{transform:translate(20vw,85vh) scale(.95)}body[data-bg="inv"] #bg .b2{transform:translate(80vw,10vh)}body[data-bg="inv"] #bg .b3{transform:translate(45vw,40vh)}body[data-bg="inv"] #bg u{transform:translate(6%,6%)}
 body[data-bg="game"] #bg .b1{transform:translate(50vw,25vh) scale(.85);opacity:.8}body[data-bg="game"] #bg .b2{transform:translate(5vw,95vh)}body[data-bg="game"] #bg .b3{transform:translate(95vw,60vh)}body[data-bg="game"] #bg u{transform:translateX(-6%)}
+
+.top{background:transparent!important;margin:0 -14px;padding:10px 14px!important;transition:background .25s,box-shadow .25s}
+.top.sc{background:#0d0c0bf2!important;box-shadow:0 8px 24px #0008}
+#bg{background:#0b0b0d!important}
 </style>
 <nav><div id="navb"><span class="ind" id="ind"></span>
  <a href="#home" data-s="home" aria-label="Игры"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M7 7h10a5 5 0 0 1 4.9 6l-.6 3a2.6 2.6 0 0 1-4.5 1.2L15 15H9l-1.8 2.2A2.6 2.6 0 0 1 2.7 16l-.6-3A5 5 0 0 1 7 7z"/><path class="d" d="M7.5 10v3.4M5.8 11.7h3.4"/><circle class="k" cx="15.6" cy="10.6" r="1"/><circle class="k" cx="17.8" cy="12.8" r="1"/></svg><i>Игры</i></a>
@@ -1105,7 +1109,7 @@ const route=()=>{
 };
 const moveInd=()=>{const on=document.querySelector('nav a.on'),ind=$('ind');if(!on||!ind)return;ind.style.width=on.offsetWidth+'px';ind.style.transform=`translateX(${on.offsetLeft}px)`};
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('nav a').forEach(b=>{b.classList.remove('tap');b.classList.toggle('on',b===a)});void a.offsetWidth;a.classList.add('tap');moveInd()}));
-addEventListener('hashchange',()=>requestAnimationFrame(moveInd));addEventListener('resize',moveInd);
+addEventListener('hashchange',()=>requestAnimationFrame(moveInd));addEventListener('resize',moveInd);{const tp=document.querySelector('.top');const f=()=>tp&&tp.classList.toggle('sc',scrollY>6);addEventListener('scroll',f,{passive:true});f()}
 addEventListener('hashchange',route);route();draw();requestAnimationFrame(moveInd);setTimeout(moveInd,300);
 try{const tg=window.Telegram&&Telegram.WebApp;if(tg){tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#0d0b1f');tg.setBackgroundColor&&tg.setBackgroundColor('#0d0b1f')}}catch(e){}
 }
