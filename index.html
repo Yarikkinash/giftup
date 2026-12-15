@@ -176,6 +176,7 @@ body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none
   <a class="gm" data-c="q" href="#mines"><span class="bd nw">NEW</span><div class="art">💣</div><h3>Мины</h3><div class="sub">Найди алмазы</div></a>
   <a class="gm" data-c="q" href="#kirka"><span class="bd nw">NEW</span><div class="art">⛏️</div><h3>Кирка</h3><div class="sub">Копай за наградами</div></a>
   <a class="gm" data-c="q" href="#cow"><div class="art">🐄</div><h3>Коровка</h3><div class="sub">Перейди дорогу</div></a>
+  <a class="gm wide" data-c="q" href="#plane"><span class="bd nw">NEW</span><div class="art">✈️</div><h3>Самолётик</h3><div class="sub">Перелети океан и сядь на авианосец</div></a>
   <div class="gmh" data-c="s">🎰 Слоты</div>
   <a class="gm" data-c="s" href="#gates"><span class="bd nw">NEW</span><div class="art">🐸</div><h3>Gates of Frog</h3><div class="sub">Множители до x500</div></a>
   <a class="gm" data-c="s" href="#dogs"><span class="bd nw">NEW</span><div class="art">🐕</div><h3>Собаки</h3><div class="sub">Липкие будки</div></a>
@@ -284,6 +285,23 @@ body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none
 .win{color:var(--sup)}.lose{color:var(--red)}
 .res{text-align:center;font:800 22px Unbounded,sans-serif;min-height:30px;margin:4px 0 10px}
 </style>
+<section class="sec" id="s-plane">
+ <div class="gh"><a class="bk" href="#home" aria-label="Назад">‹</a><h2>Самолётик</h2></div>
+ <div class="avw"><canvas id="avC"></canvas>
+  <div class="avhud"><div><small>Множитель</small><b id="avM">x1</b></div><div class="r"><small>Выигрыш</small><b id="avW">0 ★</b></div></div>
+  <div class="avmsg" id="avMsg"></div>
+ </div>
+ <div class="lbl" style="margin:2px 2px 6px">Скорость: чем быстрее, тем дольше полёт и больше бонусов, но сесть на авианосец сложнее</div>
+ <div class="avsp" id="avSp"></div>
+ <div class="avbet"><span class="st">★</span><input id="avBet" type="number" min="1" value="10" inputmode="numeric"><button data-av="half">½</button><button data-av="dbl">2×</button><button data-av="max">МАКС</button></div>
+ <button class="btn" id="avGo">Взлёт</button>
+ <details class="rules" style="margin-top:12px"><summary>Правила</summary>
+  <p>Самолёт взлетает с авианосца и летит над океаном. По пути он собирает бонусы: +0.2, +0.5, +1, +2 прибавляются к множителю, ×2 и ×3 умножают его, а ракета 🚀 срезает множитель вдвое. Старт с x1.</p>
+  <p>В конце самолёт должен сесть на второй авианосец. Сел: получаешь ставку × множитель. Не долетел и упал в воду: ставка сгорает.</p>
+  <p>Скорость меняет длину полёта: Медленно 4–6 бонусов, посадка ~39%. Нормально 6–9, ~31%. Быстро 9–13, ~25%. Турбо 13–18, ~21%. Множитель до x500.</p>
+ </details>
+</section>
+
 <section class="sec" id="s-pvp">
  <div class="gh"><a class="bk" href="#home" aria-label="Назад">‹</a><h2>PvP кейс-батл</h2></div>
  <div class="card">
@@ -615,6 +633,23 @@ body.kifull nav,body.kifull .top,body.kifull .demo{display:none!important}
 .kirc{width:100%;max-height:100%;overflow:auto;background:#1b1626;border:2px solid #000;border-radius:18px;padding:14px 16px 18px;color:#c9c3dd;font-size:14px}
 .kirc h3{color:#fff;font-size:16px;margin:14px 0 4px}.kirc p{margin:0 0 6px}
 .kirh{display:flex;justify-content:space-between;align-items:center;color:#fff}.kirh button{width:36px;height:36px;min-height:36px;background:transparent;font-size:22px;color:#fff}
+/* plane */
+.avw{position:relative;border-radius:22px;overflow:hidden;border:1px solid #2a2a31;margin-bottom:10px;height:min(44vh,360px);background:#63b5ee}
+.avw canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.avhud{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;pointer-events:none}
+.avhud div{background:#0b1a2ccc;border:1px solid #ffffff22;border-radius:12px;padding:5px 11px;color:#fff;min-width:92px}
+.avhud .r{text-align:right}.avhud small{display:block;font:700 11px Manrope,sans-serif;color:#b9d4ea}.avhud b{font:800 18px Unbounded,sans-serif;font-variant-numeric:tabular-nums}
+.avhud .r b{color:#ffd84a}
+.avmsg{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);background:#0b1a2ce6;border:2px solid #ffffff26;border-radius:16px;padding:10px 18px;color:#fff;font:800 20px Unbounded,sans-serif;text-align:center;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}
+.avmsg.on{opacity:1}.avmsg.win{color:#ffd84a;border-color:#ffc40088}.avmsg.bad{color:#ff6b78}.avmsg small{display:block;font:700 13px Manrope,sans-serif;color:#c9d6e3;margin-top:2px}
+.avsp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.avsp button{min-height:50px;border-radius:14px;background:#17171c;border:1px solid #2a2a31;color:#b9b9c2;font:800 13px Manrope,sans-serif;line-height:1.15;padding:4px 2px}
+.avsp button small{display:block;font:700 11px Manrope,sans-serif;color:#7d7d88}
+.avsp button.on{background:linear-gradient(180deg,#ffd84a,#ffb800);color:#1a1300;border-color:transparent}.avsp button.on small{color:#5a4300}
+.avbet{display:flex;align-items:center;gap:6px;background:#17171c;border:1px solid #2a2a31;border-radius:16px;padding:6px 8px 6px 12px;margin-bottom:10px}
+.avbet .st{color:var(--gold);font-size:18px}.avbet input{border:0;background:transparent;padding:0;min-height:34px;font:800 18px Manrope,sans-serif;color:#fff}
+.avbet button{flex:none;min-height:34px;padding:0 11px;border-radius:10px;background:#222229;border:1px solid #32323c;font:800 12px Manrope,sans-serif;color:#d9d9df}
+.avbet button:last-child{color:var(--gold);border-color:#ffc40055}
 </style>
 <nav><div id="navb"><span class="ind" id="ind"></span>
  <a href="#home" data-s="home" aria-label="Игры"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M7 7h10a5 5 0 0 1 4.9 6l-.6 3a2.6 2.6 0 0 1-4.5 1.2L15 15H9l-1.8 2.2A2.6 2.6 0 0 1 2.7 16l-.6-3A5 5 0 0 1 7 7z"/><path class="d" d="M7.5 10v3.4M5.8 11.7h3.4"/><circle class="k" cx="15.6" cy="10.6" r="1"/><circle class="k" cx="17.8" cy="12.8" r="1"/></svg><i>Игры</i></a>
@@ -1158,6 +1193,75 @@ $('kiGo').onclick=async()=>{if(ki.busy)return;const bet=KBETS[ki.bi];if(!pay(bet
  S.st=S.st||{};save();await sleep(900);ki.camT=0;ki.busy=false;kiUi();setTimeout(()=>{if(!ki.busy)$('kiTop').classList.remove('on')},1500)};
 addEventListener('resize',()=>{if(location.hash==='#kirka')kiUi()});
 
+/* --- PLANE (Самолётик) --- */
+const AVIT=[['+0.2',30],['+0.5',22],['+1',12],['+2',4],['x2',5],['x3',1.5],['R',25.5]];
+const AVM=[{n:'Медленно',a:4,b:6,E:2.46,seg:760},{n:'Нормально',a:6,b:9,E:3.07,seg:640},{n:'Быстро',a:9,b:13,E:3.80,seg:540},{n:'Турбо',a:13,b:18,E:4.57,seg:440}];
+AVM.forEach(m=>m.q=.95/m.E);
+const av={mode:1,busy:false,raf:0,f:null,parts:[],texts:[],shake:0,t0:performance.now()};
+$('avSp').innerHTML=AVM.map((m,i)=>`<button data-i="${i}">${m.n}<small>посадка ${Math.round(m.q*100)}%</small></button>`).join('');
+const avSync=()=>{$('avSp').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',+b.dataset.i===av.mode);b.disabled=av.busy});$('avBet').disabled=av.busy;$('avGo').disabled=av.busy;document.querySelectorAll('.avbet button').forEach(b=>b.disabled=av.busy)};
+$('avSp').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||av.busy)return;av.mode=+b.dataset.i;avSync()};
+document.querySelector('.avbet').onclick=e=>{const b=e.target.closest('[data-av]');if(!b||av.busy)return;const i=$('avBet'),v=Math.max(1,Math.floor(+i.value||1));i.value=b.dataset.av==='half'?Math.max(1,Math.floor(v/2)):b.dataset.av==='dbl'?v*2:Math.max(1,Math.floor(S.bal))};
+const avApply=(m,s)=>Math.min(500,s==='R'?m/2:s[0]==='+'?m+ +s.slice(1):m*+s.slice(1));
+const avFmt=m=>'x'+(+m.toFixed(2)).toLocaleString('ru');
+const avGeo=()=>{const cv=$('avC'),W=cv.clientWidth||360,H=cv.clientHeight||400;return{cv,W,H,sea:H*.74,D:W*.5}};
+let avMsgT;const avMsg=(h,cls,ms)=>{const m=$('avMsg');m.innerHTML=h;m.className='avmsg on '+(cls||'');clearTimeout(avMsgT);if(ms)avMsgT=setTimeout(()=>m.classList.remove('on'),ms)};
+function avPlane(x,cx,cy,ang,s,t){x.save();x.translate(cx,cy);x.rotate(ang);x.scale(s,s);
+ x.fillStyle='#0000';x.fillStyle='#d99b00';x.beginPath();x.moveTo(-26,-2);x.lineTo(-36,-16);x.lineTo(-28,-16);x.lineTo(-16,-3);x.fill();
+ x.fillStyle='#ffc400';x.beginPath();x.ellipse(0,0,30,9,0,0,7);x.fill();x.fillStyle='#fff3c4';x.beginPath();x.ellipse(4,-3,22,3.5,0,0,7);x.fill();
+ x.fillStyle='#1d3d5c';x.beginPath();x.ellipse(12,-5,8,5,0,Math.PI,0);x.fill();x.fillStyle='#8fd3ff';x.beginPath();x.ellipse(12,-5.5,6,3.6,0,Math.PI,0);x.fill();
+ x.fillStyle='#e0a800';x.beginPath();x.moveTo(-6,2);x.lineTo(8,2);x.lineTo(-2,20);x.lineTo(-12,20);x.fill();
+ x.fillStyle='#ff4d5e';x.fillRect(-30,-3,6,4);x.fillStyle='#333';x.beginPath();x.arc(30,0,3.2,0,7);x.fill();
+ x.fillStyle='#ffffff99';const pr=Math.abs(Math.sin(t/25))*16+2;x.fillRect(32,-pr/2,2.4,pr);x.restore()}
+function avShip(x,cx,sea,W,flag){const L=W*.42,h=W*.045;x.save();x.translate(cx,sea);
+ x.fillStyle='#3b4652';x.beginPath();x.moveTo(-L*.5,-h);x.lineTo(L*.55,-h);x.lineTo(L*.45,h*.9);x.lineTo(-L*.42,h*.9);x.fill();
+ x.fillStyle='#596673';x.fillRect(-L*.52,-h*1.35,L*1.1,h*.4);x.fillStyle='#ffffffaa';for(let i=0;i<6;i++)x.fillRect(-L*.45+i*L*.17,-h*1.17,L*.08,h*.06);
+ x.fillStyle='#4a5662';x.fillRect(L*.18,-h*3,L*.12,h*1.7);x.fillStyle='#8fd3ff';x.fillRect(L*.2,-h*2.7,L*.08,h*.35);
+ if(flag){x.fillStyle='#ffc400';x.fillRect(L*.24,-h*4.2,2,h*1.3);x.fillRect(L*.24,-h*4.2,h*.8,h*.5)}
+ x.restore()}
+function avRender(){const{cv,W,H,sea,D}=avGeo(),d=devicePixelRatio||1;if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
+ const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);const now=performance.now(),f=av.f;
+ let px=0;if(f){px=f.end?f.endX:Math.min(f.xEnd,(now-f.t0)/f.seg*D)}
+ const cam=px-W*.3;if(av.shake>0){av.shake--;x.translate((Math.random()-.5)*7,(Math.random()-.5)*5)}
+ const sk=x.createLinearGradient(0,0,0,sea);sk.addColorStop(0,'#3d9be0');sk.addColorStop(1,'#bfe6fb');x.fillStyle=sk;x.fillRect(-10,-10,W+20,sea+10);
+ x.fillStyle='#fff6c4';x.beginPath();x.arc(W*.82,H*.16,W*.07,0,7);x.fill();x.fillStyle='#fff6c455';x.beginPath();x.arc(W*.82,H*.16,W*.11,0,7);x.fill();
+ x.fillStyle='#ffffffd0';for(let i=0;i<7;i++){const cxx=((i*W*.47-cam*.25)%(W*1.6)+W*1.6)%(W*1.6)-W*.3,cyy=H*(.12+((i*37)%5)*.07);x.beginPath();x.ellipse(cxx,cyy,W*.09,H*.028,0,0,7);x.ellipse(cxx+W*.05,cyy-H*.02,W*.06,H*.03,0,0,7);x.fill()}
+ const sg=x.createLinearGradient(0,sea,0,H);sg.addColorStop(0,'#1f8fd6');sg.addColorStop(1,'#0a3a6e');x.fillStyle=sg;x.fillRect(-10,sea,W+20,H-sea+10);
+ x.strokeStyle='#ffffff40';x.lineWidth=2;for(let r=0;r<5;r++){const yy=sea+6+r*(H-sea)/5;x.beginPath();for(let xx=-10;xx<W+10;xx+=8){const w=Math.sin((xx+cam*(1+r*.15))*.05+now/400+r)*2.5;xx===-10?x.moveTo(xx,yy+w):x.lineTo(xx,yy+w)}x.stroke()}
+ avShip(x,0-cam+W*.02,sea,W,false);
+ if(f){avShip(x,f.shipX-cam,sea,W,true);
+  f.items.forEach(it=>{if(it.got)return;const sx=it.x-cam;if(sx<-40||sx>W+40)return;const r=Math.max(15,W*.045),bob=Math.sin(now/300+it.x)*4,yy=it.y+bob;
+   const rk=it.s==='R';x.fillStyle=rk?'#ff4d5e':it.s[0]==='x'?'#ff8a1f':'#2fe07a';x.beginPath();x.arc(sx,yy,r,0,7);x.fill();x.strokeStyle='#ffffffaa';x.lineWidth=2.5;x.stroke();
+   x.fillStyle=rk?'#fff':'#102010';x.font=`800 ${rk?r*1.05:r*.62}px ${rk?'serif':'Manrope,sans-serif'}`;x.textAlign='center';x.textBaseline='middle';x.fillText(rk?'🚀':it.s.replace('x','×'),sx,yy+1)});
+  if(!f.end){while(f.next<f.items.length&&px>=f.items[f.next].x){const it=f.items[f.next];it.got=1;f.m=avApply(f.m,it.s);$('avM').textContent=avFmt(f.m);$('avW').textContent=Math.floor(f.m*f.bet).toLocaleString('ru')+' ★';
+    const sx=it.x-cam;if(it.s==='R'){av.shake=12;for(let k=0;k<22;k++)av.parts.push({x:it.x,y:it.y,vx:(Math.random()-.5)*7,vy:(Math.random()-.5)*7,c:['#ff4d5e','#ffb800','#fff','#555'][k%4],s:3+Math.random()*4,l:32});av.texts.push({s:'÷2',x:it.x,y:it.y-20,l:45,c:'#ff6b78'})}
+    else{for(let k=0;k<12;k++)av.parts.push({x:it.x,y:it.y,vx:(Math.random()-.5)*5,vy:(Math.random()-.5)*5,c:it.s[0]==='x'?'#ff8a1f':'#2fe07a',s:3,l:26});av.texts.push({s:it.s.replace('x','×'),x:it.x,y:it.y-20,l:45,c:it.s[0]==='x'?'#ffb35c':'#7dff9c'})}
+    f.next++}}
+  const yAt=X=>{const k=f.keys;let i=0;while(i<k.length-2&&X>k[i+1][0])i++;const[a0,b0]=k[i],[a1,b1]=k[i+1];const t=Math.max(0,Math.min(1,(X-a0)/(a1-a0))),e=(1-Math.cos(t*Math.PI))/2;return b0+(b1-b0)*e};
+  let py=f.sunk?f.sinkY:yAt(px);const ang=Math.atan2(yAt(px+6)-yAt(px-6),12);
+  if(!f.sunk)avPlane(x,px-cam,py,f.end&&f.land?0:ang,W/360*.9,now);
+ }else avPlane(x,W*.3-W*.06,sea-W*.045*1.35-8,0,W/360*.9,now);
+ av.parts=av.parts.filter(p=>(p.l-=1)>0);av.parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.15;x.globalAlpha=Math.min(1,p.l/14);x.fillStyle=p.c;x.fillRect(p.x-cam,p.y,p.s,p.s)});x.globalAlpha=1;
+ av.texts=av.texts.filter(t=>(t.l-=1)>0);av.texts.forEach(t=>{x.globalAlpha=Math.min(1,t.l/15);x.font='800 18px Unbounded,sans-serif';x.textAlign='center';x.lineWidth=4;x.strokeStyle='#0b1a2c';const yy=t.y-(45-t.l)*.7;x.strokeText(t.s,t.x-cam,yy);x.fillStyle=t.c;x.fillText(t.s,t.x-cam,yy)});x.globalAlpha=1}
+const avLoop=()=>{if(location.hash.slice(1)!=='plane'){av.raf=0;return}avRender();av.raf=requestAnimationFrame(avLoop)};
+const avKick=()=>{avSync();if(!av.raf)av.raf=requestAnimationFrame(avLoop)};
+$('avGo').onclick=async()=>{if(av.busy)return;const bet=Math.max(1,Math.floor(+$('avBet').value||0));if(!pay(bet))return;av.busy=true;avSync();$('avMsg').classList.remove('on');
+ const md=AVM[av.mode],{W,H,sea,D}=avGeo(),n=md.a+Math.floor(Math.random()*(md.b-md.a+1)),land=Math.random()<md.q;
+ const items=[];for(let i=0;i<n;i++){const s=rw(AVIT);items.push({s,x:W*.55+i*D,y:H*(.2+Math.random()*.36)})}
+ const lastX=items[n-1].x,shipX=lastX+D*1.6,deckY=sea-W*.045*1.35-8;
+ const keys=[[0,deckY],[W*.3,H*.42]];items.forEach(it=>keys.push([it.x,it.y]));
+ const endX=land?shipX-W*.02:shipX-W*.36;keys.push([endX,land?deckY:sea+4]);
+ av.f={items,keys,shipX,xEnd:endX,endX,seg:md.seg,t0:performance.now(),m:1,bet,next:0,land,end:false,sunk:false};
+ $('avM').textContent='x1';$('avW').textContent=bet+' ★';
+ const total=endX/D*md.seg;await sleep(total);const f=av.f;f.end=true;
+ while(f.next<f.items.length){f.items[f.next].got=1;f.m=avApply(f.m,f.items[f.next].s);f.next++}
+ const w=Math.round(f.m*bet);$('avM').textContent=avFmt(f.m);
+ if(land){S.bal+=w;draw();const r=$('avC').getBoundingClientRect();burst(r.left+r.width*.3,r.top+deckY,f.m>=5?180:100);$('avW').textContent=w.toLocaleString('ru')+' ★';avMsg(`+${w.toLocaleString('ru')} ★<small>Посадка! ${avFmt(f.m)}</small>`,'win',2800)}
+ else{f.sunk=true;f.sinkY=sea+6;av.shake=10;for(let k=0;k<30;k++)av.parts.push({x:endX,y:sea,vx:(Math.random()-.5)*6,vy:-Math.random()*7-2,c:k%2?'#ffffff':'#8fd3ff',s:3+Math.random()*4,l:40});$('avW').textContent='0 ★';avMsg(`Не долетел<small>Ставка сгорела · было ${avFmt(f.m)}</small>`,'bad',2800)}
+ S.st=S.st||{};save();await sleep(1600);av.busy=false;avSync();
+ setTimeout(()=>{if(!av.busy){av.f=null;$('avM').textContent='x1';$('avW').textContent='0 ★'}},1400)};
+avSync();
+
 /* --- CLUSTER SLOTS (gates, candy) --- */
 function clSlot(p,cfg){const G=$(p+'G'),st={busy:false};
  const cellH=o=>/^[RPYGB]$/.test(o.s)?`<i class="gem g${o.s}"></i>`:o.s===MSYM?`<span>${cfg.mode==='orb'?'🔮':'💣'}</span><span class="mx">x${o.m}</span>`:o.s;
@@ -1213,12 +1317,12 @@ clSlot('ga',SLOTS.gates);clSlot('ca',SLOTS.candy);
 }
 
 /* routing */
-const SECS=['home','cases','upgrade','rocket','cow','pvp','plinko','mines','kirka','gates','dogs','candy','bonus','inv'];const GSECS=['upgrade','rocket','cow','pvp','plinko','mines','kirka','gates','dogs','candy'];
+const SECS=['home','cases','upgrade','rocket','cow','pvp','plinko','mines','kirka','gates','dogs','candy','plane','bonus','inv'];const GSECS=['upgrade','rocket','cow','pvp','plinko','mines','kirka','plane','gates','dogs','candy'];
 const route=()=>{
  const h=location.hash.slice(1),s=SECS.includes(h)?h:'home';
  SECS.forEach(x=>$('s-'+x).classList.toggle('on',x===s));document.body.dataset.bg=GSECS.includes(s)?'game':s;document.body.classList.toggle('kifull',s==='kirka');
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.s===(GSECS.includes(s)?'home':s)));
- if(s==='upgrade'&&!busy)drawUp();if(s==='inv')drawInv();if(s==='plinko')requestAnimationFrame(plKick);if(s==='kirka')requestAnimationFrame(kiDraw);if(s==='bonus')drawBonus();if(s==='rocket')fit(),paint(cr.m||1,cr.t||0);
+ if(s==='upgrade'&&!busy)drawUp();if(s==='inv')drawInv();if(s==='plinko')requestAnimationFrame(plKick);if(s==='kirka')requestAnimationFrame(kiDraw);if(s==='plane')requestAnimationFrame(avKick);if(s==='bonus')drawBonus();if(s==='rocket')fit(),paint(cr.m||1,cr.t||0);
  scrollTo(0,0);
 };
 const moveInd=()=>{const on=document.querySelector('nav a.on'),ind=$('ind');if(!on||!ind)return;ind.style.width=on.offsetWidth+'px';ind.style.transform=`translateX(${on.offsetLeft}px)`};
