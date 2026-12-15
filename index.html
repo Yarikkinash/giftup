@@ -1552,7 +1552,7 @@ const pxSprite=(key,n,fn)=>{if(kiSpr[key])return kiSpr[key];const c=document.cre
 const KPX=[['#a5753a','#cf9d58','#6b4520'],['#8f9196','#b9bbc0','#5c5e63'],['#d9dbdf','#ffffff','#9a9da3'],['#2fd3c6','#9cf7ef','#13857e']];
 const pickSpr=t=>{const key='p'+t;if(kiSpr[key])return kiSpr[key];const N=18,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),M={};const set=(x,y,v)=>{M[x+','+y]=v};
  for(let k=0;k<11;k++){set(2+k,15-k,'h')}for(let k=0;k<10;k++){set(3+k,15-k,'hs')}
- const head=[];for(let x=6;x<=12;x++)head.push([x,2]);for(let x=4;x<=13;x++)head.push([x,3]);head.push([3,4],[4,4]);for(let y=4;y<=13;y++)head.push([14,y]);for(let y=6;y<=12;y++)head.push([15,y]);head.push([13,14],[14,14]);head.push([13,4],[13,5]);
+ const head=[];for(let x=5;x<=14;x++)head.push([x,2]);for(let x=3;x<=14;x++)head.push([x,3]);for(let y=4;y<=11;y++)head.push([14,y]);for(let y=4;y<=13;y++)head.push([13,y]);head.push([2,4],[12,14]);
  head.forEach(([x,y])=>set(x,y,'m'));
  const H=(x,y)=>M[x+','+y]==='m';
  const P={};Object.keys(M).forEach(k=>{const[x,y]=k.split(',').map(Number);for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const kk=(x+dx)+','+(y+dy);if(!M[kk])P[kk]=1}});
@@ -1561,7 +1561,7 @@ const pickSpr=t=>{const key='p'+t;if(kiSpr[key])return kiSpr[key];const N=18,c=d
  Object.entries(M).forEach(([k,v])=>{const[x,y]=k.split(',').map(Number);
   if(v==='h')g.fillStyle=(x+y)%3===0?'#6e4720':'#9a6a33';
   else if(v==='hs')g.fillStyle='#4f3214';
-  else{const up=H(x,y-1),lf=H(x-1,y),dn=H(x,y+1),rt=H(x+1,y);g.fillStyle=(!up||!lf)&&(dn||rt)?l:(!dn||!rt)?d:b;if(x===13&&y===4)g.fillStyle=l}
+  else{const up=H(x,y-1),lf=H(x-1,y),dn=H(x,y+1),rt=H(x+1,y);g.fillStyle=(y===2||x===14)?l:(y===3&&x<13)||(x===13&&y>3)?d:b;if((x===2&&y===4)||(x===12&&y===14))g.fillStyle=d}
   g.fillRect(x,y,1,1)});
  return kiSpr[key]=c};
 const xSpr=()=>pxSprite('x',12,g=>{g.lineCap='square';g.strokeStyle='#6d0710';g.lineWidth=4;g.beginPath();g.moveTo(2.5,2.5);g.lineTo(9.5,9.5);g.moveTo(9.5,2.5);g.lineTo(2.5,9.5);g.stroke();g.strokeStyle='#ff3341';g.lineWidth=2;g.beginPath();g.moveTo(2.5,2.5);g.lineTo(9.5,9.5);g.moveTo(9.5,2.5);g.lineTo(2.5,9.5);g.stroke()});
