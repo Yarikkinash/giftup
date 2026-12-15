@@ -148,6 +148,14 @@ body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none
 .g5{background:radial-gradient(60% 90% at 25% 50%,#ff6b8a,transparent 60%),radial-gradient(60% 90% at 75% 50%,#4ad1ff,transparent 60%),linear-gradient(160deg,#5a1a8a,#1a1a5a)}
 .gh{display:flex;align-items:center;gap:10px;margin-bottom:12px}.gh h2{font-size:22px}
 .bk{width:42px;height:42px;flex:none;border-radius:13px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);text-decoration:none;font-size:26px;line-height:1}
+.case .rk{position:absolute;top:10px;left:10px;font:800 10px Manrope,sans-serif;padding:3px 7px;border-radius:8px;border:1px solid;background:#0008;z-index:1}
+.case .mx{font-size:12px;color:var(--mut);font-weight:600}
+.case .pr{display:inline-block;align-self:flex-start;background:linear-gradient(180deg,#ffd84a,#ffb800);color:#1a1300!important;border-radius:10px;padding:5px 10px;font-weight:800;margin-top:2px}
+.case.t1{border-color:#3a3a44!important}.case.t2{border-color:#3d7bff55!important;background:radial-gradient(70% 60% at 50% 25%,#3d7bff2e,transparent 70%),linear-gradient(160deg,#1d1d23,#111114)!important}
+.case.t3{border-color:#a45cff66!important;background:radial-gradient(70% 60% at 50% 25%,#a45cff38,transparent 70%),linear-gradient(160deg,#1d1d23,#111114)!important}
+.case.t4{grid-column:1/-1;border-color:#ffc400aa!important;background:radial-gradient(60% 80% at 50% 20%,#ffc40044,transparent 70%),linear-gradient(160deg,#2a2210,#111114)!important;box-shadow:0 0 30px #ffc40022}
+.case.t4 .e{font-size:84px!important}
+
 </style>
 <section class="sec" id="s-home">
  <div class="ban" id="ban">
@@ -178,6 +186,7 @@ body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none
 <section class="sec" id="s-cases">
  <div class="hero"><div><h1>Кейсы</h1><p>Открывай, собирай подарки, апгрейдь их в редкие.</p></div><div class="big">🎁</div></div>
  <div id="caseView"></div>
+ <div class="fch" id="caseF"><button class="on" data-f="all">Все</button><button data-f="1">До 50 ★</button><button data-f="2">100–250 ★</button><button data-f="3">400–1000 ★</button><button data-f="4">Премиум</button></div>
  <div class="cases" id="caseList"></div>
 </section>
 
@@ -489,7 +498,7 @@ body::before{background:radial-gradient(30% 22% at 15% 10%,#ffc40018,transparent
 .gm .art,.case .e,.bn .art,.hero .big,.bcard .art{filter:drop-shadow(0 10px 22px #000) drop-shadow(0 0 28px #ffc40030)}
 .gm:hover,.case:hover{border-color:#ffc40088!important}
 .gm .bd{background:#ffc400;color:#1a1300}.gm .bd.pv{background:#ff4d5e;color:#fff}
-.case:nth-child(4){border-color:#ffc40066!important}
+
 .hero h1,.bn h2{color:#fff}.hero p,.bn p{color:#b8b8c0}
 .dots i.on{background:var(--acc)}
 .live .tag{color:var(--acc);background:#ffc4001a}
@@ -545,16 +554,18 @@ nav a{color:#9a9aa3!important}nav a.on,nav a.on i{color:var(--acc)!important}nav
 <script>
 {
 const $=id=>document.getElementById(id);
-const ITEMS={
- bear:['Мишка','🧸',15],heart:['Сердце','💝',15],rose:['Роза','🌹',25],cake:['Торт','🎂',50],flowers:['Букет','💐',50],
- rocket:['Ракета','🚀',50],champ:['Шампанское','🍾',50],trophy:['Кубок','🏆',100],ring:['Кольцо','💍',100],gem:['Алмаз','💎',100],
- peach:['Персик','🍑',400],cat:['Чёрный кот','🐈‍⬛',700],cap:['Кепка','🧢',900],potion:['Зелье','🧪',1500],watch:['Часы','⌚',2500],
- frog:['Лягушка','🐸',3000],crown:['Корона','👑',6000]};
-const CASES=[
- {id:'start',n:'Старт',e:'📦',p:25,d:{bear:42,heart:30,rose:16,cake:8,ring:3.5,peach:.5}},
- {id:'party',n:'Праздник',e:'🎉',p:100,d:{rose:25,cake:25,champ:20,rocket:13,trophy:9,peach:5,cat:2.2,cap:.8}},
- {id:'lux',n:'Люкс',e:'💼',p:250,d:{trophy:30,gem:28,ring:16,peach:15,cat:6,cap:3.5,potion:1.2,watch:.3}},
- {id:'legend',n:'Легенда',e:'👑',p:500,d:{trophy:27,gem:20,peach:20,cat:16,cap:9,potion:4.5,watch:2.5,frog:.8,crown:.2}}];
+const ITEMS={cookie:["Печенька", "🍪", 5],candy:["Конфета", "🍬", 8],bear:["Мишка", "🧸", 15],heart:["Сердце", "💝", 15],lolli:["Леденец", "🍭", 20],rose:["Роза", "🌹", 25],cake:["Торт", "🎂", 50],flowers:["Букет", "💐", 50],rocket:["Ракета", "🚀", 50],champ:["Шампанское", "🍾", 50],trophy:["Кубок", "🏆", 100],ring:["Кольцо", "💍", 100],gem:["Алмаз", "💎", 100],cocktail:["Коктейль", "🍸", 150],perfume:["Духи", "🧴", 250],guitar:["Гитара", "🎸", 350],peach:["Персик", "🍑", 400],disco:["Диско-шар", "🪩", 600],cat:["Чёрный кот", "🐈‍⬛", 700],cap:["Кепка", "🧢", 900],potion:["Зелье", "🧪", 1500],watch:["Часы", "⌚", 2500],frog:["Лягушка", "🐸", 3000],car:["Спорткар", "🏎️", 4500],crown:["Корона", "👑", 6000],planet:["Планета", "🪐", 9000],unicorn:["Единорог", "🦄", 13000],ufo:["НЛО", "🛸", 18000],bag:["Мешок звёзд", "💰", 30000]};
+const CASES=[{id:'coin',n:'Копейка',e:'🪙',p:10,g:1,rk:'Низкий',d:{cookie:9.346,candy:30,bear:3.9039,lolli:1.952,rose:1.1154,cake:0.3346,trophy:0.0697,peach:0.0084}},
+ {id:'start',n:'Старт',e:'📦',p:25,g:1,rk:'Низкий',d:{candy:22.174,bear:35,heart:25,rose:14,cake:10.3598,ring:3.6999,peach:0.518,cat:0.1184}},
+ {id:'sweet',n:'Сладкий',e:'🍭',p:49,g:1,rk:'Средний',d:{lolli:17.856,rose:30,cake:21.9524,flowers:10.9762,trophy:5.4881,cocktail:2.1952,peach:0.6586,cap:0.1317,watch:0.022}},
+ {id:'party',n:'Праздник',e:'🎉',p:99,g:2,rk:'Средний',d:{rose:31.248,cake:30,champ:25,rocket:15,trophy:32.4431,cocktail:13.9042,peach:6.0252,cat:2.0856,potion:0.4635,frog:0.0695}},
+ {id:'love',n:'Романтика',e:'💘',p:149,g:2,rk:'Средний',d:{cake:21.638,flowers:26,ring:22,cocktail:21.511,perfume:9.219,peach:5.3778,cat:1.9975,watch:0.3841,crown:0.0615}},
+ {id:'allin',n:'Всё или ничего',e:'🎲',p:199,g:2,rk:'Высокий',d:{bear:3.92,rose:10,trophy:4,peach:0.7555,potion:0.3778,watch:0.2518,frog:0.1889,crown:0.0756,planet:0.0315}},
+ {id:'lux',n:'Люкс',e:'💼',p:249,g:2,rk:'Средний',d:{trophy:19.473,gem:26,cocktail:18,perfume:13.5754,guitar:9.0503,peach:6.7877,cap:2.8282,potion:1.1313,watch:0.4525,crown:0.0679}},
+  {id:'club',n:'Ночной клуб',e:'🪩',p:399,g:3,rk:'Средний',d:{cocktail:18.022,perfume:26,guitar:20,peach:11.0448,disco:7.1002,cat:3.9446,cap:2.3667,potion:1.1045,watch:0.3945,car:0.0947,crown:0.0394}},
+ {id:'legend',n:'Легенда',e:'👑',p:699,g:3,rk:'Высокий',d:{perfume:22.438,guitar:24,peach:18,disco:12,cat:14.6597,cap:10.9948,potion:5.4974,watch:2.5655,frog:1.466,crown:0.4581,planet:0.1099}},
+ {id:'space',n:'Космос',e:'🪐',p:999,g:3,rk:'Высокий',d:{guitar:19.267,peach:22,disco:16,cat:12,cap:9,potion:10.0381,watch:4.8183,car:1.8069,crown:0.9034,planet:0.3614,unicorn:0.1004,ufo:0.0402}},
+ {id:'million',n:'Миллионер',e:'💰',p:2499,g:4,rk:'Очень высокий',d:{disco:37.092,cat:24,cap:20,potion:14,watch:38.8891,frog:24.3057,car:14.5834,crown:7.7778,planet:2.9167,unicorn:1.2153,ufo:0.4861,bag:0.1944}}];
 const rar=v=>v<30?1:v<100?2:v<500?3:v<2000?4:5;
 const val=id=>ITEMS[id][2];
 const cell=(id,extra='')=>{const[n,e,v]=ITEMS[id];return `<div class="it r${rar(v)}">${extra}<div class="e">${e}</div><div class="n">${n}</div><div class="v">${v} ★</div></div>`};
@@ -606,7 +617,10 @@ const spin=(el,win,d,dur,w)=>{
 };
 
 /* cases */
-$('caseList').innerHTML=CASES.map(c=>`<button class="case" data-c="${c.id}"><div class="e">${c.e}</div><h3>${c.n}</h3><span class="pr">${c.p} ★</span><span class="rtp">Возврат ~${Math.round(rtp(c)*100)}%</span></button>`).join('');
+const RKC={'Низкий':'#2fe07a','Средний':'#ffc400','Высокий':'#ff8a1f','Очень высокий':'#ff4d5e'};
+const cmax=c=>Math.max(...Object.keys(c.d).map(val));
+const drawCases=f=>{$('caseList').innerHTML=CASES.filter(c=>f==='all'||c.g==+f).map(c=>`<button class="case t${c.g}" data-c="${c.id}"><span class="rk" style="color:${RKC[c.rk]};border-color:${RKC[c.rk]}55">${c.rk} риск</span><div class="e">${c.e}</div><h3>${c.n}</h3><span class="mx">Приз до ${cmax(c).toLocaleString('ru')} ★</span><span class="pr">${c.p.toLocaleString('ru')} ★</span></button>`).join('')};
+drawCases('all');$('caseF').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;$('caseF').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawCases(b.dataset.f)};
 const showCase=id=>{
  const c=CASES.find(x=>x.id===id),t=Object.values(c.d).reduce((a,b)=>a+b,0);
  $('caseView').innerHTML=`<div class="card"><div class="row"><h2 style="font-size:20px">${c.e} ${c.n}</h2><button class="btn o" id="cvBack" style="flex:none;width:auto">Назад</button></div>
@@ -614,8 +628,8 @@ const showCase=id=>{
  <div class="row"><button class="btn" id="cvOpen">Открыть за ${c.p} ★</button><button class="btn o" id="cvFast" style="flex:none;width:auto">×5</button></div>
  <div class="lbl" style="margin-top:14px">Что может выпасть</div>
  <div class="grid">${Object.entries(c.d).sort((a,b)=>val(b[0])-val(a[0])).map(([k,w])=>cell(k,`<span class="p">${(w/t*100).toFixed(w/t<.01?1:0)}%</span>`)).join('')}</div></div>`;
- $('caseList').style.display='none';
- $('cvBack').onclick=()=>{$('caseView').innerHTML='';$('caseList').style.display=''};
+ $('caseList').style.display='none';$('caseF').style.display='none';
+ $('cvBack').onclick=()=>{$('caseView').innerHTML='';$('caseList').style.display='';$('caseF').style.display=''};
  const go=async k=>{
   if(!pay(c.p*k))return;$('cvOpen').disabled=$('cvFast').disabled=true;
   const wins=[];for(let i=0;i<k;i++)wins.push(pickW(c.d));
@@ -820,7 +834,7 @@ const drawBonus=()=>{
  $('tasks').innerHTML=TASKS.map(t=>{const v=Math.min(t.goal,S.st[t.k]||0),done=S.tk[t.id];
   return `<div class="task"><div class="ti">${t.e}</div><div class="tx"><b>${t.n}</b><small>${v} / ${t.goal} · награда ${t.r} ★</small><div class="bar"><i style="width:${v/t.goal*100}%"></i></div></div><button data-t="${t.id}" ${done||v<t.goal?'disabled':''}>${done?'Готово':'Забрать'}</button></div>`}).join('')};
 $('bdGo').onclick=()=>{if(Date.now()<(S.lastBd||0)+DAY)return;S.lastBd=Date.now();S.bal+=100;draw();burst(...center($('bdGo')),90);drawBonus()};
-$('bfGo').onclick=()=>{if(Date.now()<(S.lastBf||0)+DAY)return;S.lastBf=Date.now();const c=CASES[0],id=pickW(c.d),u=add(id);save();drawBonus();reveal([id],[u],'Бесплатный кейс')};
+$('bfGo').onclick=()=>{if(Date.now()<(S.lastBf||0)+DAY)return;S.lastBf=Date.now();const c=CASES.find(x=>x.id==='start'),id=pickW(c.d),u=add(id);save();drawBonus();reveal([id],[u],'Бесплатный кейс')};
 $('tasks').onclick=e=>{const b=e.target.closest('[data-t]');if(!b||b.disabled)return;const t=TASKS.find(x=>x.id===b.dataset.t);S.tk=S.tk||{};if(S.tk[t.id])return;S.tk[t.id]=1;S.bal+=t.r;draw();burst(...center(b),80);drawBonus()};
 /* home */
 {const ban=$('ban'),dots=[...$('dots').children];let bi=0;
