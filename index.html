@@ -864,13 +864,13 @@ body.kifull nav,body.kifull .top,body.kifull .demo{display:none!important}
 
 
 /* diagonal GiftUP watermark */
-#bg .wm{position:absolute;left:50%;top:50%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;transform:rotate(-24deg);display:flex;flex-direction:column;justify-content:center;gap:clamp(26px,6vw,44px);pointer-events:none;animation:wmMove 60s linear infinite;-webkit-mask:radial-gradient(closest-side,#000 35%,#0006 70%,transparent);mask:radial-gradient(closest-side,#000 35%,#0006 70%,transparent)}
+#bg .wm{position:absolute;left:50%;top:50%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;transform:rotate(-22deg);display:flex;flex-direction:column;justify-content:center;gap:clamp(34px,9vw,58px);pointer-events:none;animation:wmMove 70s linear infinite;-webkit-mask:radial-gradient(closest-side,#000 40%,#0008 70%,transparent);mask:radial-gradient(closest-side,#000 40%,#0008 70%,transparent)}
 #bg .wm *{position:static!important;filter:none!important;width:auto!important;height:auto!important;border-radius:0!important;transition:none!important;animation:none!important;transform:none;display:inline}
-#bg .wm div{display:block;flex:none;white-space:nowrap;font:800 clamp(30px,8.5vw,52px)/1 Unbounded,sans-serif;letter-spacing:-1px;color:transparent;-webkit-text-stroke:1.3px #ffc40040}
-#bg .wm div:nth-child(odd){transform:translateX(-7%)!important}
-#bg .wm div b{font-weight:800;color:#ffc40020;-webkit-text-stroke:0}
-#bg .wm div i{font-style:normal;color:#ffc40018;-webkit-text-stroke:0;margin:0 .35em}
-@keyframes wmMove{from{translate:0 0}to{translate:-180px 0}}
+#bg .wm div{display:block;flex:none;white-space:nowrap;word-spacing:0;font:800 clamp(24px,7vw,40px)/1 Unbounded,sans-serif;letter-spacing:-.5px;color:#ffffff0f}
+#bg .wm div:nth-child(odd){transform:translateX(-9%)!important}
+#bg .wm div b{font-weight:800;color:#ffc4001c}
+#bg .wm div span{display:inline-block!important;width:1.6em!important}
+@keyframes wmMove{from{translate:0 0}to{translate:-200px 0}}
 @media (prefers-reduced-motion:reduce){#bg .wm{animation:none}}
 </style>
 <nav><div id="navb"><span class="ind" id="ind"></span>
@@ -1781,7 +1781,7 @@ clSlot('ga',SLOTS.gates);clSlot('ca',SLOTS.candy);
   info(w,'Линий',20);st.busy=false;$('dgGo').disabled=$('dgBet').disabled=false};
 }
 
-{const w=document.getElementById('wm');if(w){const row=k=>Array.from({length:9},(_,i)=>((i+k)%2?'Gift<b>UP</b>':'<b>Gift</b>UP')).join('<i>★</i>');w.innerHTML=Array.from({length:26},(_,k)=>`<div>${row(k)}</div>`).join('')}}
+{const w=document.getElementById('wm');if(w){const row=Array.from({length:10},()=>'Gift<b>UP</b>').join('<span></span>');w.innerHTML=Array.from({length:26},()=>`<div>${row}</div>`).join('')}}
 /* routing */
 const SECS=['home','cases','upgrade','rocket','cow','pvp','plinko','mines','kirka','gates','dogs','candy','plane','bonus','inv'];const GSECS=['upgrade','rocket','cow','pvp','plinko','mines','kirka','plane','gates','dogs','candy'];
 const route=()=>{
