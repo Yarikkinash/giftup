@@ -440,9 +440,9 @@ details.rules p{margin:8px 0 0}
    <h3>Падающая кирка</h3>
    <p>Крути барабан, чтобы получить кирку. Она падает на землю, отскакивает от блоков и разбивает те, которых касается. Раунд заканчивается, когда у кирки кончается прочность.</p>
    <h3>Барабан</h3>
-   <p>Выпадает крест (пусто) или кирка: деревянная (100 HP), каменная (150), железная (200), алмазная (400). Если 7 спинов подряд выпал крест, 8-й спин гарантированно даёт кирку.</p>
+   <p>Выпадает крест (пусто) или кирка: деревянная (100 HP), каменная (150), железная (200), алмазная (400). Кирка выпадает в 50% спинов. Если 7 спинов подряд выпал крест, 8-й спин гарантированно даёт кирку.</p>
    <h3>Блоки</h3>
-   <p>Каждый удар отнимает 1 HP у кирки и у блока. Земля и камень: 1 HP, без награды. 🧸 Мишка: 5 HP, x0.047. 💝 Сердце: 10 HP, x0.23. ⭐ Звезда: 15 HP, x0.93. 💠 Кристалл: 20 HP, x4.6. 🐸 Плюшевая жаба: 30 HP, x23.</p>
+   <p>Каждый удар отнимает 1 HP у кирки и у блока. Земля и камень: 1 HP, без награды. 🧸 Мишка: 5 HP, x0.037. 💝 Сердце: 10 HP, x0.18. ⭐ Звезда: 15 HP, x0.74. 💠 Кристалл: 20 HP, x3.7. 🐸 Плюшевая жаба: 30 HP, x18.</p>
    <h3>Особые блоки</h3>
    <p>🎁 Подарок взрывается и сносит блоки вокруг. 🍄 Мухомор делает кирку большой на 45 ударов. ⚒️ Улучшение чинит кирку и поднимает её на уровень выше.</p>
    <p>Демо-режим: звёзды игровые, вывода нет.</p>
@@ -1010,9 +1010,9 @@ function dogSpin(fs,sticky){
  return{g,win,lw,scn};
 }
 /* kirka */
-const KB={dirt:{hp:1,r:0,w:55},stone:{hp:1,r:0,w:30},bear:{hp:5,r:.047,w:9,e:'🧸'},heart:{hp:10,r:.23,w:5.5,e:'💝'},star:{hp:15,r:.93,w:2.4,e:'⭐'},ton:{hp:20,r:4.6,w:.7,e:'💠'},plush:{hp:30,r:23,w:.12,e:'🐸'},gift:{hp:3,r:0,w:1.2,e:'🎁'},mush:{hp:2,r:0,w:.8,e:'🍄'},up:{hp:3,r:0,w:.5,e:'⚒️'}};
+const KB={dirt:{hp:1,r:0,w:55},stone:{hp:1,r:0,w:30},bear:{hp:5,r:.037,w:9,e:'🧸'},heart:{hp:10,r:.18,w:5.5,e:'💝'},star:{hp:15,r:.74,w:2.4,e:'⭐'},ton:{hp:20,r:3.7,w:.7,e:'💠'},plush:{hp:30,r:18,w:.12,e:'🐸'},gift:{hp:3,r:0,w:1.2,e:'🎁'},mush:{hp:2,r:0,w:.8,e:'🍄'},up:{hp:3,r:0,w:.5,e:'⚒️'}};
 const KP=[{n:'Деревянная',hp:100,c:'#b07a3c'},{n:'Каменная',hp:150,c:'#9aa0a6'},{n:'Железная',hp:200,c:'#e6e6e6'},{n:'Алмазная',hp:400,c:'#4fe3e0'}];
-const KREEL=[[-1,56],[0,23],[1,8.5],[2,4.3],[3,1.2]];
+const KREEL=[[-1,37],[0,23],[1,8.5],[2,4.3],[3,1.2]];
 const KW=8;
 function kirkaSim(tier){
  const KBW=Object.entries(KB).map(([k,v])=>[k,v.w]);const SP=['up','mush','gift'],KBS=KBW.filter(k=>SP.includes(k[0])),KBN=KBW.filter(k=>!SP.includes(k[0])),pS=KBS.reduce((a,k)=>a+k[1],0)/KBW.reduce((a,k)=>a+k[1],0);
@@ -1197,7 +1197,7 @@ $('kiGo').onclick=async()=>{if(ki.busy)return;const bet=KBETS[ki.bi];if(!pay(bet
  kiMsg(`${KP[t].n} кирка<small>${KP[t].hp} прочности</small>`,'win',1100);await sleep(ki.fast?250:700);
  const sim=kirkaSim(t);ki.run={rows:sim.start.map(r=>r.map(t=>({t,hp:KB[t].hp})))};ki.tier=t;ki.wide=false;ki.reel=null;
  $('kiTn').textContent=KP[t].n;let win=0;ki.max=KP[t].hp;ki.hp=ki.max;ki.dx=KW/2;ki.dy=-3;ki.ang=0;ki.pick={sim:1};$('kiCtl').classList.add('run');$('kiWinB').textContent='0,00';$('kiWinB').parentNode.classList.add('on');
- const F=sim.frames.length,spd0=Math.max(1,F/(28*60));let fi=-1;
+ const F=sim.frames.length,spd0=Math.max(.6,F/(42*60));let fi=-1;
  const apply=e=>{const{cs,G0,W}=kiGeo();
   e.hit.forEach(([X,Y])=>{const b=ki.run.rows[Y]&&ki.run.rows[Y][X];if(b&&b.t!=='air'){b.hp--;for(let k=0;k<3;k++)ki.parts.push({x:(X+.5)*cs,y:G0+Y*cs,vx:(Math.random()-.5)*4,vy:-Math.random()*3-1,c:'#7a6a5a',s:cs/10,l:18})}});
   e.des.forEach(([X,Y,tt])=>{const b=ki.run.rows[Y][X];b.t='air';const stone=tt==='stone'||KB[tt].r>0,col=stone?'#c3c6bf':'#d9731f',dk=stone?'#8b8e88':'#a04e10';
