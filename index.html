@@ -359,7 +359,7 @@ nav a svg .k{fill:currentColor;stroke:none;transition:fill .25s}
 nav a svg .d{transition:stroke .25s}
 nav a i{font:700 11px Manrope,sans-serif;font-style:normal;margin-top:3px;transition:color .25s}
 nav a.on{color:var(--acc)}
-nav a.on svg{transform:translateY(-1px) scale(1.08);filter:drop-shadow(0 0 10px #ffc40070)}
+nav a.on svg{transform:translateY(-1px) scale(1.08)}
 nav a.on svg .f{fill-opacity:1}
 nav a.on svg .d{stroke:#16120a}
 nav a.on svg .k{fill:#16120a}
@@ -367,6 +367,7 @@ nav a.tap svg{animation:tap .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes tap{0%{transform:scale(.8)}60%{transform:scale(1.2)}100%{transform:translateY(-1px) scale(1.08)}}
 .ind{position:absolute;z-index:0;top:7px;bottom:7px;left:0;width:0;border-radius:21px;background:radial-gradient(80% 120% at 50% 0%,#ffc40030,#ffc40008 70%),#ffffff08;border:1px solid #ffc40033;box-shadow:inset 0 1px 0 #ffffff14;transition:transform .4s cubic-bezier(.3,1.3,.5,1),width .4s;pointer-events:none}
 nav a .new{z-index:2}
+*{-webkit-tap-highlight-color:transparent}nav a,nav a:focus,nav a:active,nav a:focus-visible{outline:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}nav a svg{overflow:visible;-webkit-backface-visibility:hidden;backface-visibility:hidden}nav div{transform:translateZ(0);-webkit-transform:translateZ(0)}
 </style>
 <nav><div id="navb"><span class="ind" id="ind"></span>
  <a href="#home" data-s="home" aria-label="Игры"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M7 7h10a5 5 0 0 1 4.9 6l-.6 3a2.6 2.6 0 0 1-4.5 1.2L15 15H9l-1.8 2.2A2.6 2.6 0 0 1 2.7 16l-.6-3A5 5 0 0 1 7 7z"/><path class="d" d="M7.5 10v3.4M5.8 11.7h3.4"/><circle class="k" cx="15.6" cy="10.6" r="1"/><circle class="k" cx="17.8" cy="12.8" r="1"/></svg><i>Игры</i></a>
