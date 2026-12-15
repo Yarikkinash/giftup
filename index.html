@@ -79,6 +79,7 @@ body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none
 .sec.on{animation:fadeup .35s ease-out}
 .bal span#bal{display:inline-block;min-width:3ch;text-align:right}
 </style>
+<div id="bg" aria-hidden="true"><u></u><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
 <div class="app">
 <header class="top">
  <div class="logo">Gift<b>UP</b></div>
@@ -540,6 +541,20 @@ nav a:not(.on) svg{animation:none!important}
 nav a i{font:600 12px/1 Manrope,sans-serif!important;font-style:normal;margin-top:2px!important;color:#9a9aa3;letter-spacing:.1px}
 nav a{color:#9a9aa3!important}nav a.on,nav a.on i{color:var(--acc)!important}nav a.on i{font-weight:800!important}
 *{-webkit-tap-highlight-color:transparent}nav a,nav a:focus,nav a:active,nav a:focus-visible{outline:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}nav a svg{overflow:visible;-webkit-backface-visibility:hidden;backface-visibility:hidden}nav div{transform:translateZ(0);-webkit-transform:translateZ(0)}
+
+/* animated mono-yellow background */
+body::before{display:none!important}
+#bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(120% 80% at 50% -10%,#16130a,#0b0b0d 60%)}
+#bg i{position:absolute;left:0;top:0;border-radius:50%;filter:blur(40px);transition:transform 1.4s cubic-bezier(.5,0,.2,1),opacity 1.4s;will-change:transform}
+#bg .b1{width:70vmax;height:70vmax;margin:-35vmax 0 0 -35vmax;background:radial-gradient(closest-side,#ffc40030,transparent)}
+#bg .b2{width:55vmax;height:55vmax;margin:-27.5vmax 0 0 -27.5vmax;background:radial-gradient(closest-side,#ffa00022,transparent)}
+#bg .b3{width:45vmax;height:45vmax;margin:-22.5vmax 0 0 -22.5vmax;background:radial-gradient(closest-side,#ffe07a18,transparent)}
+#bg u{position:absolute;inset:-50%;background:repeating-linear-gradient(115deg,#ffc40007 0 2px,transparent 2px 46px);transition:transform 1.6s cubic-bezier(.5,0,.2,1)}
+body[data-bg="home"] #bg .b1{transform:translate(15vw,8vh)}body[data-bg="home"] #bg .b2{transform:translate(90vw,40vh)}body[data-bg="home"] #bg .b3{transform:translate(40vw,95vh)}
+body[data-bg="cases"] #bg .b1{transform:translate(85vw,12vh) scale(1.1)}body[data-bg="cases"] #bg .b2{transform:translate(10vw,55vh)}body[data-bg="cases"] #bg .b3{transform:translate(70vw,90vh)}body[data-bg="cases"] #bg u{transform:translateX(12%)}
+body[data-bg="bonus"] #bg .b1{transform:translate(50vw,-2vh) scale(1.25)}body[data-bg="bonus"] #bg .b2{transform:translate(85vw,75vh)}body[data-bg="bonus"] #bg .b3{transform:translate(8vw,70vh)}body[data-bg="bonus"] #bg u{transform:translateX(-12%)}
+body[data-bg="inv"] #bg .b1{transform:translate(20vw,85vh) scale(.95)}body[data-bg="inv"] #bg .b2{transform:translate(80vw,10vh)}body[data-bg="inv"] #bg .b3{transform:translate(45vw,40vh)}body[data-bg="inv"] #bg u{transform:translate(6%,6%)}
+body[data-bg="game"] #bg .b1{transform:translate(50vw,25vh) scale(.85);opacity:.8}body[data-bg="game"] #bg .b2{transform:translate(5vw,95vh)}body[data-bg="game"] #bg .b3{transform:translate(95vw,60vh)}body[data-bg="game"] #bg u{transform:translateX(-6%)}
 </style>
 <nav><div id="navb"><span class="ind" id="ind"></span>
  <a href="#home" data-s="home" aria-label="Игры"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M7 7h10a5 5 0 0 1 4.9 6l-.6 3a2.6 2.6 0 0 1-4.5 1.2L15 15H9l-1.8 2.2A2.6 2.6 0 0 1 2.7 16l-.6-3A5 5 0 0 1 7 7z"/><path class="d" d="M7.5 10v3.4M5.8 11.7h3.4"/><circle class="k" cx="15.6" cy="10.6" r="1"/><circle class="k" cx="17.8" cy="12.8" r="1"/></svg><i>Игры</i></a>
@@ -1083,7 +1098,7 @@ clSlot('ga',SLOTS.gates);clSlot('ca',SLOTS.candy);
 const SECS=['home','cases','upgrade','rocket','cow','pvp','plinko','mines','kirka','gates','dogs','candy','bonus','inv'];const GSECS=['upgrade','rocket','cow','pvp','plinko','mines','kirka','gates','dogs','candy'];
 const route=()=>{
  const h=location.hash.slice(1),s=SECS.includes(h)?h:'home';
- SECS.forEach(x=>$('s-'+x).classList.toggle('on',x===s));
+ SECS.forEach(x=>$('s-'+x).classList.toggle('on',x===s));document.body.dataset.bg=GSECS.includes(s)?'game':s;
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.s===(GSECS.includes(s)?'home':s)));
  if(s==='upgrade'&&!busy)drawUp();if(s==='inv')drawInv();if(s==='plinko')requestAnimationFrame(plKick);if(s==='kirka')requestAnimationFrame(kiDraw);if(s==='bonus')drawBonus();if(s==='rocket')fit(),paint(cr.m||1,cr.t||0);
  scrollTo(0,0);
