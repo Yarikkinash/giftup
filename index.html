@@ -79,7 +79,7 @@ body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none
 .sec.on{animation:fadeup .35s ease-out}
 .bal span#bal{display:inline-block;min-width:3ch;text-align:right}
 </style>
-<div id="bg" aria-hidden="true"><u></u><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+<div id="bg" aria-hidden="true"><div class="wm" id="wm"></div><u></u><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
 <div class="app">
 <header class="top">
  <div class="logo">Gift<b>UP</b></div>
@@ -862,6 +862,16 @@ body.kifull nav,body.kifull .top,body.kifull .demo{display:none!important}
 .cv-ctrl button.on{background:linear-gradient(180deg,#ffd84a,#ffb800);color:#1a1300;border-color:transparent;box-shadow:0 4px 14px #ffc40044}
 .cv-ctrl button.fast.on{background:linear-gradient(180deg,#ffd84a,#ffb800);color:#1a1300;box-shadow:0 4px 16px #ffc40055}
 
+
+/* diagonal GiftUP watermark */
+#bg .wm{position:absolute;left:50%;top:50%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;transform:rotate(-24deg);display:flex;flex-direction:column;justify-content:center;gap:clamp(26px,6vw,44px);pointer-events:none;animation:wmMove 60s linear infinite;-webkit-mask:radial-gradient(closest-side,#000 35%,#0006 70%,transparent);mask:radial-gradient(closest-side,#000 35%,#0006 70%,transparent)}
+#bg .wm *{position:static!important;filter:none!important;width:auto!important;height:auto!important;border-radius:0!important;transition:none!important;animation:none!important;transform:none;display:inline}
+#bg .wm div{display:block;flex:none;white-space:nowrap;font:800 clamp(30px,8.5vw,52px)/1 Unbounded,sans-serif;letter-spacing:-1px;color:transparent;-webkit-text-stroke:1.3px #ffc40040}
+#bg .wm div:nth-child(odd){transform:translateX(-7%)!important}
+#bg .wm div b{font-weight:800;color:#ffc40020;-webkit-text-stroke:0}
+#bg .wm div i{font-style:normal;color:#ffc40018;-webkit-text-stroke:0;margin:0 .35em}
+@keyframes wmMove{from{translate:0 0}to{translate:-180px 0}}
+@media (prefers-reduced-motion:reduce){#bg .wm{animation:none}}
 </style>
 <nav><div id="navb"><span class="ind" id="ind"></span>
  <a href="#home" data-s="home" aria-label="Игры"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M7 7h10a5 5 0 0 1 4.9 6l-.6 3a2.6 2.6 0 0 1-4.5 1.2L15 15H9l-1.8 2.2A2.6 2.6 0 0 1 2.7 16l-.6-3A5 5 0 0 1 7 7z"/><path class="d" d="M7.5 10v3.4M5.8 11.7h3.4"/><circle class="k" cx="15.6" cy="10.6" r="1"/><circle class="k" cx="17.8" cy="12.8" r="1"/></svg><i>Игры</i></a>
@@ -1771,6 +1781,7 @@ clSlot('ga',SLOTS.gates);clSlot('ca',SLOTS.candy);
   info(w,'Линий',20);st.busy=false;$('dgGo').disabled=$('dgBet').disabled=false};
 }
 
+{const w=document.getElementById('wm');if(w){const row=k=>Array.from({length:9},(_,i)=>((i+k)%2?'Gift<b>UP</b>':'<b>Gift</b>UP')).join('<i>★</i>');w.innerHTML=Array.from({length:26},(_,k)=>`<div>${row(k)}</div>`).join('')}}
 /* routing */
 const SECS=['home','cases','upgrade','rocket','cow','pvp','plinko','mines','kirka','gates','dogs','candy','plane','bonus','inv'];const GSECS=['upgrade','rocket','cow','pvp','plinko','mines','kirka','plane','gates','dogs','candy'];
 const route=()=>{
