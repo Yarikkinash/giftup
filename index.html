@@ -350,11 +350,30 @@ nav a{display:flex;flex-direction:column;align-items:center;justify-content:cent
 nav a.on{background:#ffffff10;color:var(--acc);box-shadow:none}
 nav a .new{position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(-6deg);background:#2fe07a;color:#04230f;font:800 10px Manrope,sans-serif;padding:2px 7px;border-radius:8px;letter-spacing:.3px}
 </style>
-<nav><div>
- <a href="#home" data-s="home" aria-label="Игры"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.6 3a2.6 2.6 0 0 1-4.5 1.2L15 15H9l-1.8 2.2A2.6 2.6 0 0 1 2.7 16l-.6-3A5 5 0 0 1 7 7z" fill="currentColor" fill-opacity=".18"/><path d="M7.5 10v3.4M5.8 11.7h3.4"/><circle cx="15.6" cy="10.6" r="1" fill="currentColor" stroke="none"/><circle cx="17.8" cy="12.8" r="1" fill="currentColor" stroke="none"/></svg><i>Игры</i></a>
- <a href="#cases" data-s="cases" aria-label="Кейсы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a6 6 0 0 1 6-5h4a6 6 0 0 1 6 5z" fill="currentColor" fill-opacity=".18"/><rect x="3.5" y="10" width="17" height="9.5" rx="2" fill="currentColor" fill-opacity=".18"/><path d="M3.5 13.5h17"/><rect x="10.3" y="12" width="3.4" height="4" rx="1" fill="currentColor" stroke="none"/></svg><i>Кейсы</i></a>
- <a href="#bonus" data-s="bonus" aria-label="Бонусы"><b class="new">NEW</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1.2" fill="currentColor" fill-opacity=".18"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7" fill="currentColor" fill-opacity=".18"/><path d="M12 8v12.5"/><path d="M12 8c-1-2.6-4.6-4-5.4-2.2C5.8 7.6 9 8 12 8zM12 8c1-2.6 4.6-4 5.4-2.2C18.2 7.6 15 8 12 8z"/></svg><i>Бонусы</i></a>
- <a href="#inv" data-s="inv" aria-label="Профиль"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="currentColor" fill-opacity=".18"/><path d="M4.5 20.5c1.2-3.8 4.2-5.8 7.5-5.8s6.3 2 7.5 5.8" fill="currentColor" fill-opacity=".18"/></svg><i>Профиль</i></a>
+<style>
+nav div{position:relative;background:linear-gradient(180deg,#1c1c21e6,#111114f2);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid #2c2c33;border-radius:28px;padding:7px;gap:4px;box-shadow:0 14px 40px #000c,inset 0 1px 0 #ffffff12}
+nav a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;border-radius:21px;color:#74747c;background:none!important;box-shadow:none!important;transition:color .25s;-webkit-tap-highlight-color:transparent}
+nav a svg{width:26px;height:26px;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+nav a svg .f{fill:currentColor;fill-opacity:0;transition:fill-opacity .25s}
+nav a svg .k{fill:currentColor;stroke:none;transition:fill .25s}
+nav a svg .d{transition:stroke .25s}
+nav a i{font:700 11px Manrope,sans-serif;font-style:normal;margin-top:3px;transition:color .25s}
+nav a.on{color:var(--acc)}
+nav a.on svg{transform:translateY(-1px) scale(1.08);filter:drop-shadow(0 0 10px #ffc40070)}
+nav a.on svg .f{fill-opacity:1}
+nav a.on svg .d{stroke:#16120a}
+nav a.on svg .k{fill:#16120a}
+nav a.tap svg{animation:tap .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tap{0%{transform:scale(.8)}60%{transform:scale(1.2)}100%{transform:translateY(-1px) scale(1.08)}}
+.ind{position:absolute;z-index:0;top:7px;bottom:7px;left:0;width:0;border-radius:21px;background:radial-gradient(80% 120% at 50% 0%,#ffc40030,#ffc40008 70%),#ffffff08;border:1px solid #ffc40033;box-shadow:inset 0 1px 0 #ffffff14;transition:transform .4s cubic-bezier(.3,1.3,.5,1),width .4s;pointer-events:none}
+.ind::after{content:"";position:absolute;left:50%;bottom:-1px;width:22px;height:3px;margin-left:-11px;border-radius:3px;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+nav a .new{z-index:2}
+</style>
+<nav><div id="navb"><span class="ind" id="ind"></span>
+ <a href="#home" data-s="home" aria-label="Игры"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M7 7h10a5 5 0 0 1 4.9 6l-.6 3a2.6 2.6 0 0 1-4.5 1.2L15 15H9l-1.8 2.2A2.6 2.6 0 0 1 2.7 16l-.6-3A5 5 0 0 1 7 7z"/><path class="d" d="M7.5 10v3.4M5.8 11.7h3.4"/><circle class="k" cx="15.6" cy="10.6" r="1"/><circle class="k" cx="17.8" cy="12.8" r="1"/></svg><i>Игры</i></a>
+ <a href="#cases" data-s="cases" aria-label="Кейсы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M4 10a6 6 0 0 1 6-5h4a6 6 0 0 1 6 5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18z"/><path class="d" d="M4 11h16"/><rect class="k" x="10.3" y="10" width="3.4" height="4.4" rx="1"/></svg><i>Кейсы</i></a>
+ <a href="#bonus" data-s="bonus" aria-label="Бонусы"><b class="new">NEW</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M4.5 8h15a1 1 0 0 1 1 1v2.5a.5.5 0 0 1-.5.5H19v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19v-7h-1a.5.5 0 0 1-.5-.5V9a1 1 0 0 1 1-1z"/><path class="d" d="M12 8v12.5M5 12h14"/><path d="M12 8c-1-2.6-4.6-4-5.4-2.2C5.8 7.6 9 8 12 8zM12 8c1-2.6 4.6-4 5.4-2.2C18.2 7.6 15 8 12 8z"/></svg><i>Бонусы</i></a>
+ <a href="#inv" data-s="inv" aria-label="Профиль"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="f" cx="12" cy="8.5" r="4"/><path class="f" d="M4.5 20.5c1.2-3.8 4.2-5.8 7.5-5.8s6.3 2 7.5 5.8z"/></svg><i>Профиль</i></a>
 </div></nav>
 <div class="toast" id="toast"></div>
 <div class="ov" id="ov"><div class="rays"></div><div class="ovc"><h2 id="ovT">Тебе выпало</h2><div class="ovi" id="ovI"></div><div class="ovsum" id="ovSum"></div><div class="row"><button class="btn g" id="ovK">Забрать</button><button class="btn o" id="ovS">Продать</button></div></div></div>
@@ -660,7 +679,10 @@ const route=()=>{
  if(s==='upgrade'&&!busy)drawUp();if(s==='inv')drawInv();if(s==='bonus')drawBonus();if(s==='rocket')fit(),paint(cr.m||1,cr.t||0);
  scrollTo(0,0);
 };
-addEventListener('hashchange',route);route();draw();
+const moveInd=()=>{const on=document.querySelector('nav a.on'),ind=$('ind');if(!on||!ind)return;ind.style.width=on.offsetWidth+'px';ind.style.transform=`translateX(${on.offsetLeft}px)`};
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{a.classList.remove('tap');void a.offsetWidth;a.classList.add('tap')}));
+addEventListener('hashchange',()=>requestAnimationFrame(moveInd));addEventListener('resize',moveInd);
+addEventListener('hashchange',route);route();draw();requestAnimationFrame(moveInd);setTimeout(moveInd,300);
 try{const tg=window.Telegram&&Telegram.WebApp;if(tg){tg.ready();tg.expand();tg.setHeaderColor&&tg.setHeaderColor('#0d0b1f');tg.setBackgroundColor&&tg.setBackgroundColor('#0d0b1f')}}catch(e){}
 }
 </script>
