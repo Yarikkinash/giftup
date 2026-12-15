@@ -394,20 +394,41 @@ details.rules p{margin:8px 0 0}
 </section>
 
 <section class="sec" id="s-kirka">
- <div class="gh"><a class="bk" href="#home" aria-label="Назад">‹</a><h2>Кирка</h2></div>
- <div class="kiw"><canvas id="kiC"></canvas><div class="kihud"><span class="tn" id="kiTn">Кирки нет</span><div class="hp"><i id="kiHp"></i></div><span class="kw" id="kiW">0 ★</span></div></div>
- <div class="reel"><div class="box" id="kiReel">⛏️</div><div class="txt" id="kiTxt"><b>Крути барабан</b>Выпадет кирка, и она пробьёт блоки вниз</div></div>
- <div class="card">
-  <div class="row"><label><div class="lbl">Ставка ★</div><input id="kiBet" type="number" min="1" value="20" inputmode="numeric"></label><label><div class="lbl">Скорость</div><select id="kiSp"><option value="1">Обычная</option><option value="3">Быстрая</option></select></label></div>
-  <div class="chips"><button data-k="kiBet" data-m="0.5">½</button><button data-k="kiBet" data-m="2">×2</button><button data-k="kiBet" data-a="50">50</button><button data-k="kiBet" data-a="200">200</button></div>
-  <button class="btn" id="kiGo" style="margin-top:12px">Крутить</button>
+ <div class="kif" id="kiF">
+  <canvas id="kiC"></canvas>
+  <a class="kib" href="#home" aria-label="Назад"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <div class="kitop" id="kiTop"><span class="kitn" id="kiTn">Кирка</span><div class="kihp"><i id="kiHp"></i></div><span class="kiw2" id="kiW">0 ★</span></div>
+  <div class="kimsg" id="kiTxt"></div>
+  <div class="kictl">
+   <div class="kirow">
+    <button class="kfast" id="kiFast" aria-label="Быстрая игра"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l6 6-6 6M12 6l6 6-6 6"/></svg></button>
+    <button class="kpm l" id="kiMinus" aria-label="Уменьшить ставку">−</button>
+    <button class="kspin" id="kiGo" aria-label="Крутить"><svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M38 20a15 15 0 0 0-26.5-5.5"/><path d="M11 8v7h7"/><path d="M10 28a15 15 0 0 0 26.5 5.5"/><path d="M37 40v-7h-7"/></svg></button>
+    <button class="kpm r" id="kiPlus" aria-label="Увеличить ставку">+</button>
+    <span class="kgap"></span>
+   </div>
+   <div class="kirow2">
+    <button class="kico" id="kiRulesB" aria-label="Правила"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5h6v3H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></button>
+    <span class="kguar" id="kiGuar"></span>
+   </div>
+   <div class="kirow3">
+    <div><small>БАЛАНС <em>(STARS)</em></small><b id="kiBal">0</b> <button class="kitop-up" id="kiTopup" aria-label="Пополнить демо-звёзды">+</button></div>
+    <div class="r"><small>СТАВКА</small><b id="kiBetV">10,00</b></div>
+   </div>
+  </div>
+  <div class="kirules" id="kiRules"><div class="kirc">
+   <div class="kirh"><b>ПРАВИЛА</b><button id="kiRulesX" aria-label="Закрыть">✕</button></div>
+   <h3>Падающая кирка</h3>
+   <p>Крути барабан, чтобы получить кирку. Она падает в землю и прокапывается вниз, разбивая блоки. Раунд заканчивается, когда у кирки кончается прочность.</p>
+   <h3>Барабан</h3>
+   <p>Выпадает крест (пусто) или кирка: деревянная (100 HP), каменная (150), железная (200), алмазная (400). Если 7 спинов подряд выпал крест, 8-й спин гарантированно даёт кирку.</p>
+   <h3>Блоки</h3>
+   <p>Каждый удар отнимает 1 HP у кирки и у блока. Земля и камень: 1 HP, без награды. 🧸 Мишка: 5 HP, x0.01. 💝 Сердце: 10 HP, x0.05. ⭐ Звезда: 15 HP, x0.2. 💠 Кристалл: 20 HP, x1. 🐸 Плюшевая жаба: 30 HP, x5.</p>
+   <h3>Особые блоки</h3>
+   <p>🎁 Подарок взрывается и сносит блоки вокруг. 🍄 Мухомор делает кирку большой: она бьёт по 3 колонкам. ⚒️ Улучшение чинит кирку и поднимает её на уровень выше.</p>
+   <p>Демо-режим: звёзды игровые, вывода нет.</p>
+  </div></div>
  </div>
- <details class="rules"><summary>Правила</summary>
-  <p>Барабан выдаёт крест (пусто) или кирку: деревянную (100 HP), каменную (150), железную (200), алмазную (400). После 7 крестов подряд кирка гарантирована.</p>
-  <p>Каждый удар отнимает 1 HP у кирки и у блока. Раунд кончается, когда у кирки 0 HP, а все собранные награды начисляются.</p>
-  <p>Земля и камень: 1 HP, без награды. 🧸 Мишка: 5 HP, x0.01. 💝 Сердце: 10 HP, x0.05. ⭐ Звезда: 15 HP, x0.2. 💠 Кристалл: 20 HP, x1. 🐸 Плюшевая жаба: 30 HP, x5.</p>
-  <p>🎁 Подарок взрывается и сносит блоки вокруг. 🍄 Мухомор расширяет кирку на 3 колонки (ещё один делает эффект дольше). ⚒️ Улучшение чинит кирку и поднимает её на уровень выше.</p>
- </details>
 </section>
 
 <section class="sec" id="s-gates">
@@ -559,6 +580,41 @@ body[data-bg="game"] #bg .b1{transform:translate(50vw,25vh) scale(.85);opacity:.
 .top{background:transparent!important;margin:0 -14px;padding:10px 14px!important;transition:background .25s,box-shadow .25s}
 .top.sc{background:#0d0c0bf2!important;box-shadow:0 8px 24px #0008}
 #bg{background:#0b0b0d!important}
+/* kirka fullscreen */
+body.kifull{overflow:hidden}
+body.kifull nav,body.kifull .top,body.kifull .demo{display:none!important}
+.kif{position:fixed;inset:0;z-index:30;max-width:520px;margin:0 auto;overflow:hidden;background:#8cc9ec;touch-action:none;user-select:none;-webkit-user-select:none}
+.kif canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated}
+.kib{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;width:44px;height:44px;border-radius:12px;background:#ffffff26;border:1px solid #ffffff40;display:grid;place-items:center;z-index:3}
+.kitop{position:absolute;top:calc(16px + env(safe-area-inset-top));left:66px;right:12px;display:flex;align-items:center;gap:8px;z-index:3;opacity:0;transition:opacity .3s;pointer-events:none}
+.kitop.on{opacity:1}
+.kitn,.kiw2{background:#141022cc;color:#fff;border-radius:10px;padding:6px 10px;font:800 12px Manrope,sans-serif;white-space:nowrap;border:1px solid #ffffff22}
+.kiw2{color:#ffd84a;font-variant-numeric:tabular-nums}
+.kihp{flex:1;height:14px;background:#141022cc;border:2px solid #0008;border-radius:4px;overflow:hidden}
+.kihp i{display:block;height:100%;width:100%;background:linear-gradient(180deg,#7dff6a,#2fbf3a);transition:width .1s}
+.kimsg{position:absolute;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translate(-50%,0);z-index:3;background:#141022e6;color:#fff;border:2px solid #000;box-shadow:0 4px 0 #0006;border-radius:10px;padding:8px 14px;font:800 15px Manrope,sans-serif;text-align:center;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}
+.kimsg.on{opacity:1}.kimsg small{display:block;font-size:12px;color:#c9c3dd;font-weight:700}.kimsg.win{color:#ffd84a}
+.kictl{position:absolute;left:0;right:0;bottom:0;padding:0 14px calc(10px + env(safe-area-inset-bottom));z-index:3;color:#fff}
+.kirow{display:flex;align-items:center;justify-content:center;gap:6px;position:relative;margin-bottom:-6px}
+.kfast{position:absolute;left:0;top:50%;transform:translateY(-50%);width:46px;height:46px;min-height:46px;border-radius:50%;background:#1d1828e6;border:2px solid #000;color:#cfc8e6}
+.kfast.on{background:#ffc400;color:#1a1300}
+.kpm{width:50px;height:46px;min-height:46px;background:#1d1828e6;border:2px solid #000;color:#fff;font:700 30px/1 Manrope,sans-serif;border-radius:10px}
+.kpm.l{transform:perspective(80px) rotateY(18deg)}.kpm.r{transform:perspective(80px) rotateY(-18deg)}
+.kspin{width:96px;height:96px;min-height:96px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#2a2238,#141020);border:4px solid #000;box-shadow:0 0 0 3px #3b3150,0 8px 0 #0007;display:grid;place-items:center;transition:transform .12s}
+.kspin:active{transform:scale(.94)}.kspin:disabled{opacity:.55}
+.kspin.go svg{animation:spin 1s linear infinite}
+.kirow2{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 4px}
+.kico{width:40px;height:40px;min-height:40px;background:transparent;display:grid;place-items:center}
+.kguar{font:800 12px Manrope,sans-serif;color:#fff;text-shadow:0 1px 0 #000,0 0 4px #000}
+.kirow3{display:flex;justify-content:space-between;align-items:flex-end;text-shadow:0 1px 0 #000,0 0 6px #000}
+.kirow3 small{display:block;font:800 12px Manrope,sans-serif;letter-spacing:.3px}.kirow3 em{font-style:normal;color:#ffc400}
+.kirow3 b{font:800 15px Manrope,sans-serif;font-variant-numeric:tabular-nums}.kirow3 .r{text-align:right}
+.kitop-up{width:24px;height:24px;min-height:24px;border-radius:7px;background:#ffc400;color:#1a1300;font:800 16px/1 Manrope,sans-serif;vertical-align:1px;margin-left:4px;text-shadow:none}
+.kirules{position:absolute;inset:0;z-index:6;background:#0008;display:none;align-items:flex-end;justify-content:center;padding:70px 10px 10px}
+.kirules.on{display:flex}
+.kirc{width:100%;max-height:100%;overflow:auto;background:#1b1626;border:2px solid #000;border-radius:18px;padding:14px 16px 18px;color:#c9c3dd;font-size:14px}
+.kirc h3{color:#fff;font-size:16px;margin:14px 0 4px}.kirc p{margin:0 0 6px}
+.kirh{display:flex;justify-content:space-between;align-items:center;color:#fff}.kirh button{width:36px;height:36px;min-height:36px;background:transparent;font-size:22px;color:#fff}
 </style>
 <nav><div id="navb"><span class="ind" id="ind"></span>
  <a href="#home" data-s="home" aria-label="Игры"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M7 7h10a5 5 0 0 1 4.9 6l-.6 3a2.6 2.6 0 0 1-4.5 1.2L15 15H9l-1.8 2.2A2.6 2.6 0 0 1 2.7 16l-.6-3A5 5 0 0 1 7 7z"/><path class="d" d="M7.5 10v3.4M5.8 11.7h3.4"/><circle class="k" cx="15.6" cy="10.6" r="1"/><circle class="k" cx="17.8" cy="12.8" r="1"/></svg><i>Игры</i></a>
@@ -917,7 +973,7 @@ function dogSpin(fs,sticky){
 const KB={dirt:{hp:1,r:0,w:55},stone:{hp:1,r:0,w:30},bear:{hp:5,r:.01,w:2.4,e:'🧸'},heart:{hp:10,r:.05,w:1.4,e:'💝'},star:{hp:15,r:.2,w:.95,e:'⭐'},ton:{hp:20,r:1,w:.38,e:'💠'},plush:{hp:30,r:5,w:.085,e:'🐸'},gift:{hp:3,r:0,w:1.2,e:'🎁'},mush:{hp:2,r:0,w:.8,e:'🍄'},up:{hp:3,r:0,w:.5,e:'⚒️'}};
 const KP=[{n:'Деревянная',hp:100,c:'#b07a3c'},{n:'Каменная',hp:150,c:'#9aa0a6'},{n:'Железная',hp:200,c:'#e6e6e6'},{n:'Алмазная',hp:400,c:'#4fe3e0'}];
 const KREEL=[[-1,57],[0,23],[1,8.5],[2,4.3],[3,1.2]];
-const KW=7;
+const KW=8;
 function kirkaRun(tier,rs){rs=rs||1;
  const KBW=Object.entries(KB).map(([k,v])=>[k,v.w]);const rows=[],start=[];
  const row=r=>{while(rows.length<=r){const nr=Array.from({length:KW},()=>{const t=rw(KBW);return{t,hp:KB[t].hp}});rows.push(nr);start.push(nr.map(b=>b.t))}return rows[r]};
@@ -1001,48 +1057,106 @@ $('mnG').onclick=e=>{const b=e.target.closest('button');if(!b||mn.st!=='run'||b.
 const mnCashOut=()=>{if(mn.st!=='run'||!mn.open)return;const w=Math.floor(mn.bet*mnMul(mn.n,mn.open));S.bal+=w;draw();const[x,y]=center($('mnG'));burst(x,y,mnMul(mn.n,mn.open)>=5?160:80);toast(`Забрал ${w} ★ (${fmtX(mnMul(mn.n,mn.open))})`);mnEnd(false)};
 $('mnCash').onclick=mnCashOut;$('mnN').onchange=mnDraw;mnDraw();
 
-/* --- KIRKA --- */
-const ki={busy:false,run:null,cam:0,camT:0,pc:3,pr:0,parts:[],texts:[]};
-const KREI=['❌','🪵','🪨','⚙️','💎'];
+/* --- KIRKA (fullscreen pixel) --- */
 const hash=(a,b)=>{let h=Math.imul(a,73856093)^Math.imul(b,19349663);h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967295};
-function kiDraw(){const cv=$('kiC'),W=cv.clientWidth||360,cs=W/KW,VR=9,H=cs*VR,d=devicePixelRatio||1;if(cv.width!==Math.round(W*d)){cv.width=W*d;cv.height=H*d;cv.style.height=H+'px'}
- const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);
- ki.cam+=(ki.camT-ki.cam)*.18;const cam=ki.cam;
- const sky=x.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#7cc6f2');sky.addColorStop(1,'#bfe6ff');x.fillStyle=sky;x.fillRect(0,0,W,H);
- const rows=ki.run?ki.run.rows:null,r0=Math.floor(cam)-1;
- for(let vr=r0;vr<r0+VR+2;vr++){const y=(vr-cam+1.6)*cs;if(vr<0)continue;
-  for(let c=0;c<KW;c++){const X=c*cs;let b=rows&&rows[vr]?rows[vr][c]:null;const t=b?b.t:(hash(c,vr)<.62?'dirt':'stone');if(b&&b.t==='air'){x.fillStyle='#3a2a1c';x.fillRect(X,y,cs+1,cs+1);continue}
-   const base=t==='stone'?'#8b8f96':vr===0?'#5fae3e':'#8a5a33';x.fillStyle=base;x.fillRect(X,y,cs+1,cs+1);
-   for(let k=0;k<5;k++){const hx=hash(c*7+k,vr*3),hy=hash(vr*5+k,c*11);x.fillStyle=t==='stone'?'#6f737a':'#6e4526';x.fillRect(X+hx*(cs-6),y+hy*(cs-6),cs*.16,cs*.16)}
-   if(vr===0&&t!=='stone'){x.fillStyle='#4c9a2e';x.fillRect(X,y,cs+1,cs*.22)}
-   if(b&&KB[t].e){x.font=`${cs*.62}px serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(KB[t].e,X+cs/2,y+cs/2+1);
-    if(b.hp<KB[t].hp){x.fillStyle='#000a';x.fillRect(X+4,y+cs-8,cs-8,4);x.fillStyle='#ffd84a';x.fillRect(X+4,y+cs-8,(cs-8)*b.hp/KB[t].hp,4)}}
-   x.strokeStyle='#0002';x.strokeRect(X+.5,y+.5,cs,cs)}}
- ki.parts=ki.parts.filter(p=>(p.l-=1)>0);ki.parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;x.fillStyle=p.c;x.globalAlpha=p.l/30;x.fillRect(p.x,(p.y-cam*cs),p.s,p.s)});x.globalAlpha=1;
- if(ki.run){const tier=ki.tier,wide=ki.wide,px=(ki.pc+.5)*cs,py=(ki.pr-cam+1.6)*cs-cs*.15;x.save();x.translate(px,py);x.rotate(-.5+Math.sin(performance.now()/40)*.35);x.font=`${cs*(wide?1.5:.95)}px serif`;x.textAlign='center';x.textBaseline='middle';x.shadowColor=KP[tier].c;x.shadowBlur=16;x.fillText('⛏️',0,0);x.restore()}
- ki.texts=ki.texts.filter(t=>(t.l-=1)>0);ki.texts.forEach(t=>{x.font='800 15px Manrope,sans-serif';x.textAlign='center';x.fillStyle='#000';x.globalAlpha=Math.min(1,t.l/20);x.fillText(t.s,t.x+1,(t.y-cam*cs)-(40-t.l)+1);x.fillStyle='#ffd84a';x.fillText(t.s,t.x,(t.y-cam*cs)-(40-t.l));x.globalAlpha=1});
- if(ki.busy||ki.parts.length||ki.texts.length||Math.abs(ki.camT-ki.cam)>.01)requestAnimationFrame(kiDraw)}
-const kiHud=(hp,max,win)=>{$('kiHp').style.width=Math.max(0,hp/max*100)+'%';$('kiW').textContent=Math.floor(win)+' ★'};
-$('kiGo').onclick=async()=>{if(ki.busy)return;const bet=betOf('kiBet');if(!pay(bet))return;ki.busy=true;$('kiGo').disabled=true;$('kiBet').disabled=true;
- const R=$('kiReel');R.className='box spin';$('kiTxt').innerHTML='<b>Крутится…</b>';const t0=performance.now();while(performance.now()-t0<700){R.textContent=KREI[Math.floor(Math.random()*5)];await sleep(70)}
- S.kmiss=S.kmiss||0;let t=rw(KREEL);if(S.kmiss>=7)t=rw(KREEL.slice(1));R.className='box got';R.textContent=KREI[t+1];
- if(t<0){S.kmiss++;save();$('kiTxt').innerHTML=`<b>Крест: пусто</b>${S.kmiss>=7?'Следующий спин — гарантированная кирка':'До гарантии: '+(8-S.kmiss)+' спинов'}`;ki.busy=false;$('kiGo').disabled=false;$('kiBet').disabled=false;return}
- S.kmiss=0;save();$('kiTxt').innerHTML=`<b>${KP[t].n} кирка</b>${KP[t].hp} HP`;$('kiTn').textContent=KP[t].n;
- const run=kirkaRun(t);ki.run={rows:run.start.map(r=>r.map(t=>({t,hp:KB[t].hp})))};
- ki.tier=t;ki.wide=false;ki.pc=run.c0;ki.pr=0;ki.cam=ki.camT=0;let win=0,max=KP[t].hp;kiHud(max,max,0);kiDraw();
- const sp=+$('kiSp').value,cv=$('kiC'),cs=cv.clientWidth/KW;
+const KBETS=[1,2,5,10,20,50,100,200,500,1000,2000,5000];
+const ki={busy:false,run:null,cam:0,camT:0,pc:3,pr:0,parts:[],texts:[],bi:3,fast:false,raf:0,reel:null,pick:null,tier:0,wide:false,shake:0,t0:performance.now()};
+const KPC=[['#c98a4a','#6b4420'],['#a9afb5','#50555b'],['#f2f2f2','#7e848c'],['#5ff0ec','#127a77']];
+const kiSpr={};
+const pxSprite=(key,n,fn)=>{if(kiSpr[key])return kiSpr[key];const c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');fn(g,n);const id=g.getImageData(0,0,n,n),d=id.data;for(let i=3;i<d.length;i+=4)d[i]=d[i]>120?255:0;g.putImageData(id,0,0);return kiSpr[key]=c};
+const pickSpr=t=>pxSprite('p'+t,16,g=>{g.lineCap='round';g.strokeStyle='#2b1a0c';g.lineWidth=3.4;g.beginPath();g.moveTo(2.5,13.5);g.lineTo(10,6);g.stroke();g.strokeStyle='#a0662f';g.lineWidth=1.7;g.beginPath();g.moveTo(2.5,13.5);g.lineTo(10,6);g.stroke();
+ g.lineCap='butt';g.strokeStyle=KPC[t][1];g.lineWidth=4.4;g.beginPath();g.moveTo(3.2,3.6);g.quadraticCurveTo(13.6,1.8,12.6,13);g.stroke();g.strokeStyle=KPC[t][0];g.lineWidth=2.2;g.beginPath();g.moveTo(3.6,3.9);g.quadraticCurveTo(13,2.4,12.2,12.4);g.stroke()});
+const xSpr=()=>pxSprite('x',12,g=>{g.lineCap='square';g.strokeStyle='#6d0710';g.lineWidth=4;g.beginPath();g.moveTo(2.5,2.5);g.lineTo(9.5,9.5);g.moveTo(9.5,2.5);g.lineTo(2.5,9.5);g.stroke();g.strokeStyle='#ff3341';g.lineWidth=2;g.beginPath();g.moveTo(2.5,2.5);g.lineTo(9.5,9.5);g.moveTo(9.5,2.5);g.lineTo(2.5,9.5);g.stroke()});
+const kiGeo=()=>{const cv=$('kiC'),W=cv.clientWidth||375,H=cv.clientHeight||800,cs=W/KW;return{cv,W,H,cs,G0:Math.round(H*.645/ (cs/8))*(cs/8),R:Math.min(W*.29,H*.15)}};
+const blockAt=(r,c)=>{const b=ki.run&&ki.run.rows[r]?ki.run.rows[r][c]:null;return b||{t:hash(c+3,r*7+1)<.6?'dirt':'stone',hp:1,v:1}};
+function kiBlock(x,X,Y,s,b,r,c){const P=s/8,t=b.t;
+ if(t==='air'){x.fillStyle='#4d2a10';x.fillRect(X,Y,s+.5,s+.5);x.fillStyle='#3b1f0a';for(let i=0;i<8;i++)for(let j=0;j<8;j++)if(hash(c*8+i,r*8+j+500)<.16)x.fillRect(X+i*P,Y+j*P,P+.3,P+.3);return}
+ const stone=t==='stone'||(KB[t]&&KB[t].r>0);const base=stone?'#c3c6bf':'#d9731f',dk=stone?'#9a9d97':'#ad5512',lt=stone?'#e0e2dd':'#f29440';
+ x.fillStyle=base;x.fillRect(X,Y,s+.5,s+.5);
+ for(let i=0;i<8;i++)for(let j=0;j<8;j++){const n=hash(c*8+i,r*8+j);if(n<.2){x.fillStyle=dk;x.fillRect(X+i*P,Y+j*P,P+.3,P+.3)}else if(n>.9){x.fillStyle=lt;x.fillRect(X+i*P,Y+j*P,P+.3,P+.3)}}
+ if(r===0){x.fillStyle='#5cc72f';x.fillRect(X,Y,s+.5,P*3);x.fillStyle='#86e04f';x.fillRect(X,Y,s+.5,P);x.fillStyle='#3d9a22';for(let i=0;i<8;i++){const h=hash(c*8+i,77);if(h<.55)x.fillRect(X+i*P,Y+P*3,P+.3,P*(h<.25?2:1))}}
+ x.fillStyle='#0000002a';x.fillRect(X,Y+s-P*.5,s,P*.5);x.fillRect(X+s-P*.5,Y,P*.5,s);
+ if(KB[t]&&KB[t].e){x.fillStyle='#00000030';x.fillRect(X+P,Y+P,s-2*P,s-2*P);x.font=`${s*.56}px serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(KB[t].e,X+s/2,Y+s/2+1)}
+ const max=KB[t]?KB[t].hp:1;if(b.hp<max&&b.hp>0){const k=1-b.hp/max;x.fillStyle='#1a0d04aa';for(let i=0;i<8;i++)for(let j=0;j<8;j++)if(hash(c*8+i+9,r*8+j+3)<k*.55)x.fillRect(X+i*P,Y+j*P,P,P);
+  if(max>3){x.fillStyle='#000a';x.fillRect(X+P,Y+s-P*1.8,s-2*P,P);x.fillStyle='#ffd84a';x.fillRect(X+P,Y+s-P*1.8,(s-2*P)*b.hp/max,P)}}}
+function kiScene(x,W,H,cs,G0,cam){const P=cs/8,par=cam*.35;
+ const sk=x.createLinearGradient(0,0,0,G0);sk.addColorStop(0,'#6fb8e6');sk.addColorStop(1,'#bfe4f5');x.fillStyle=sk;x.fillRect(0,0,W,Math.max(0,G0-cam+2));
+ const hill=(seed,base,amp,col,step)=>{x.fillStyle=col;for(let i=0;i*P*step<W+P*step;i++){const v=Math.sin(i*.23+seed)*.6+Math.sin(i*.07+seed*3)*1+Math.sin(i*.51+seed*2)*.25;const h=Math.round((base+v*amp)/P)*P;x.fillRect(i*P*step,G0-cam*.6-par*.1-h,P*step+.5,h+cam*.6+par)}};
+ hill(1,H*.33,H*.06,'#a8d2e6',2);hill(4,H*.24,H*.05,'#93c3d8',2);hill(7,H*.13,H*.035,'#86c08e',2);hill(9,H*.07,H*.02,'#6fb070',2);
+ const tt=(performance.now()-ki.t0)/1000;
+ x.fillStyle='#ffffff';[[.55,.24,5],[.8,.12,4],[.2,.33,3]].forEach(([cx,cy,n],k)=>{const X=((cx*W+tt*6*(k+1))%(W+80))-40,Y=cy*H-par;for(let i=0;i<n;i++){x.fillRect(X+i*P*3,Y-(i%2)*P*2,P*6,P*3)}x.fillRect(X-P*2,Y+P,P*(n*3+6),P*2)});
+ const ix=W*.02,iy=H*.11-par,iw=W*.3;x.fillStyle='#8d5a3a';for(let k=0;k<6;k++){const w=iw*(1-k*.15),o=(iw-w)/2;x.fillRect(ix+o,iy+P*3+k*P*3,w,P*3)}
+ x.fillStyle='#4fb83a';x.fillRect(ix,iy,iw,P*3);x.fillStyle='#7fd95a';x.fillRect(ix,iy,iw,P);x.fillStyle='#3e9a2b';for(let i=0;i<5;i++){const vx=ix+iw*(.15+i*.17);x.fillRect(vx,iy+P*3,P,P*(4+((i*7)%9)))}
+ const gx=ix+iw*.42,gy=iy-P*7;x.fillStyle='#e24a6c';x.fillRect(gx,gy+P*2,P*8,P*5);x.fillStyle='#ff7a95';x.fillRect(gx-P*.5,gy+P,P*9,P*2);x.fillStyle='#ffd23f';x.fillRect(gx+P*3.5,gy+P,P,P*6);x.fillRect(gx+P*2,gy-P,P*1.5,P*2);x.fillRect(gx+P*4.5,gy-P,P*1.5,P*2)}
+function kiReelDraw(x,W,G0,R,cam){const cx=W/2,cy=G0-R-R*.32-cam,P=R/22;if(cy<-R*1.5)return;
+ x.save();x.fillStyle='#00000030';x.beginPath();x.ellipse(cx,cy+R*1.08,R*.8,R*.12,0,0,7);x.fill();
+ x.fillStyle='#14182b';x.beginPath();x.arc(cx,cy,R+P*2,0,7);x.fill();x.fillStyle='#3a4466';x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
+ x.strokeStyle='#232a44';x.lineWidth=P*2;for(let k=0;k<8;k++){const a=k*Math.PI/4+Math.PI/8;x.beginPath();x.moveTo(cx+Math.cos(a)*R*.74,cy+Math.sin(a)*R*.74);x.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);x.stroke()}
+ x.fillStyle='#4cc13a';for(let k=0;k<26;k++){const a=-2.6+k*.09+(k>13?1.5:0);if(hash(k,3)<.5)x.fillRect(cx+Math.cos(a)*R-P,cy+Math.sin(a)*R-P,P*2.2,P*2.2)}
+ x.fillStyle='#14182b';x.beginPath();x.arc(cx,cy,R*.74,0,7);x.fill();x.fillStyle='#232c52';x.beginPath();x.arc(cx,cy,R*.7,0,7);x.fill();
+ x.save();x.beginPath();x.arc(cx,cy,R*.68,0,7);x.clip();
+ const rl=ki.reel,sp=R*.95,sz=R*.74;
+ const sym=(v,yy)=>{x.imageSmoothingEnabled=false;const im=v<0?xSpr():pickSpr(v);const s=v<0?sz*.66:sz;x.drawImage(im,cx-s/2,yy-s/2,s,s)};
+ if(rl){const now=performance.now(),k=Math.min(1,(now-rl.t0)/rl.dur),e=1-Math.pow(1-k,3),off=e*(rl.strip.length-1)*sp;
+  for(let i=0;i<rl.strip.length;i++){const yy=cy-off+i*sp;if(Math.abs(yy-cy)<R*1.4)sym(rl.strip[i],yy)}
+  if(k<1){x.fillStyle='#232c5266';x.fillRect(cx-R,cy-R,R*2,R*.35);x.fillRect(cx-R,cy+R*.65,R*2,R*.35)}}
+ else if(!ki.pick)sym(-1,cy);
+ x.restore();
+ const ch=(dir)=>{x.fillStyle='#7a0a14';const yy=cy+dir*R*.58;for(let i=-3;i<=3;i++){x.fillRect(cx+i*P*1.6-P,yy-dir*Math.abs(i)*P*1.1-P,P*2,P*2)}x.fillStyle='#ff3341';for(let i=-3;i<=3;i++){x.fillRect(cx+i*P*1.6-P*.6,yy-dir*Math.abs(i)*P*1.1-P*.6,P*1.2,P*1.2)}};
+ ch(-1);ch(1);
+ const tri=(dir)=>{const tx=cx+dir*R*.86;x.fillStyle='#0e3b12';x.beginPath();x.moveTo(tx+dir*P*3,cy-P*6);x.lineTo(tx-dir*P*5,cy);x.lineTo(tx+dir*P*3,cy+P*6);x.fill();x.fillStyle='#39d34a';x.beginPath();x.moveTo(tx+dir*P*2,cy-P*4.4);x.lineTo(tx-dir*P*3.4,cy);x.lineTo(tx+dir*P*2,cy+P*4.4);x.fill()};
+ tri(-1);tri(1);x.restore()}
+function kiRender(){const{cv,W,H,cs,G0,R}=kiGeo(),d=devicePixelRatio||1;if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
+ const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.imageSmoothingEnabled=false;
+ ki.cam+=(ki.camT-ki.cam)*.12;let cam=ki.cam;if(ki.shake>0){ki.shake--;x.translate((Math.random()-.5)*6,(Math.random()-.5)*4)}
+ x.fillStyle='#4d2a10';x.fillRect(-10,-10,W+20,H+20);
+ kiScene(x,W,H,cs,G0,cam);
+ const r0=Math.max(0,Math.floor((cam-G0)/cs)-1),r1=Math.ceil((cam+H-G0)/cs)+1;
+ for(let r=r0;r<=r1;r++)for(let c=0;c<KW;c++)kiBlock(x,c*cs,G0+r*cs-cam,cs,blockAt(r,c),r,c);
+ kiReelDraw(x,W,G0,R,cam);
+ const pk=ki.pick;if(pk){let px,py,ang;const now=performance.now();
+  if(pk.drop){const k=Math.min(1,(now-pk.drop.t0)/pk.drop.dur),e=k*k;px=pk.drop.x0+(pk.drop.x1-pk.drop.x0)*e;py=pk.drop.y0+(pk.drop.y1-pk.drop.y0)*e-cam;ang=k*Math.PI*2.5}
+  else{px=(ki.pc+.5)*cs;py=G0+ki.pr*cs-cs*.35-cam;ang=-.35+Math.sin(now/45)*.5}
+  const s=cs*(ki.wide?2.3:1.25);x.save();x.translate(px,py);x.rotate(ang);x.imageSmoothingEnabled=false;x.drawImage(pickSpr(ki.tier),-s*.62,-s*.38,s,s);x.restore()}
+ ki.parts=ki.parts.filter(p=>(p.l-=1)>0);ki.parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.4;x.globalAlpha=Math.min(1,p.l/15);x.fillStyle=p.c;x.fillRect(p.x,p.y-cam,p.s,p.s)});x.globalAlpha=1;
+ ki.texts=ki.texts.filter(t=>(t.l-=1)>0);ki.texts.forEach(t=>{const y=t.y-cam-(50-t.l)*.8;x.globalAlpha=Math.min(1,t.l/15);x.font=`800 ${t.big?20:16}px Manrope,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=4;x.strokeStyle='#1a0d04';x.strokeText(t.s,t.x,y);x.fillStyle=t.c||'#ffd84a';x.fillText(t.s,t.x,y)});x.globalAlpha=1}
+const kiLoop=()=>{if(location.hash.slice(1)!=='kirka'){ki.raf=0;return}kiRender();ki.raf=requestAnimationFrame(kiLoop)};
+function kiDraw(){kiUi();if(!ki.raf)ki.raf=requestAnimationFrame(kiLoop)}
+const fmtSt=v=>(+v).toLocaleString('ru',{minimumFractionDigits:2,maximumFractionDigits:2});
+const kiUi=()=>{$('kiBal').textContent=fmtSt(Math.floor(S.bal));$('kiBetV').textContent=fmtSt(KBETS[ki.bi]);S.kmiss=S.kmiss||0;$('kiGuar').textContent=S.kmiss?`Кирка гарантирована через ${8-S.kmiss>0?8-S.kmiss:1}`:'';$('kiFast').classList.toggle('on',ki.fast);
+ $('kiMinus').disabled=ki.busy||ki.bi<=0;$('kiPlus').disabled=ki.busy||ki.bi>=KBETS.length-1;$('kiGo').disabled=ki.busy;$('kiGo').classList.toggle('go',ki.busy)};
+let kiMsgT;const kiMsg=(h,cls,ms)=>{const m=$('kiTxt');m.innerHTML=h;m.className='kimsg on '+(cls||'');clearTimeout(kiMsgT);if(ms)kiMsgT=setTimeout(()=>m.classList.remove('on'),ms)};
+$('kiMinus').onclick=()=>{if(!ki.busy&&ki.bi>0){ki.bi--;kiUi()}};$('kiPlus').onclick=()=>{if(!ki.busy&&ki.bi<KBETS.length-1){ki.bi++;kiUi()}};
+$('kiFast').onclick=()=>{ki.fast=!ki.fast;kiUi()};$('kiTopup').onclick=()=>{S.bal+=1000;draw();kiUi();toast('+1000 демо-звёзд')};
+$('kiRulesB').onclick=()=>$('kiRules').classList.add('on');$('kiRulesX').onclick=()=>$('kiRules').classList.remove('on');$('kiRules').onclick=e=>{if(e.target===$('kiRules'))$('kiRules').classList.remove('on')};
+const kiHud=(hp,max,win)=>{$('kiHp').style.width=Math.max(0,hp/max*100)+'%';$('kiW').textContent=Math.floor(win).toLocaleString('ru')+' ★'};
+$('kiGo').onclick=async()=>{if(ki.busy)return;const bet=KBETS[ki.bi];if(!pay(bet)){kiUi();return}ki.busy=true;kiUi();$('kiTxt').classList.remove('on');
+ if(ki.cam>4){ki.camT=0;await sleep(500)}ki.run=null;ki.pick=null;ki.cam=ki.camT=0;$('kiTop').classList.remove('on');
+ S.kmiss=S.kmiss||0;let t=rw(KREEL);if(S.kmiss>=7)t=rw(KREEL.slice(1));
+ const strip=Array.from({length:ki.fast?8:16},()=>Math.random()<.55?-1:Math.floor(Math.random()*4));strip[0]=-1;strip.push(t);
+ const dur=ki.fast?550:1500;ki.reel={strip,t0:performance.now(),dur};await sleep(dur+120);
+ if(t<0){S.kmiss++;save();ki.busy=false;kiUi();kiMsg(`Пусто<small>${S.kmiss>=7?'Следующий спин даст кирку':'До гарантии: '+(8-S.kmiss)+' спинов'}</small>`,'',1600);setTimeout(()=>{if(!ki.busy)ki.reel=null},1600);return}
+ S.kmiss=0;save();kiUi();const{cs,G0,R,W}=kiGeo();
+ kiMsg(`${KP[t].n} кирка<small>${KP[t].hp} прочности</small>`,'win',1100);await sleep(ki.fast?250:700);
+ const run=kirkaRun(t);ki.run={rows:run.start.map(r=>r.map(t=>({t,hp:KB[t].hp})))};ki.tier=t;ki.wide=false;ki.pc=run.c0;ki.pr=0;
+ ki.reel=null;const dd=ki.fast?280:520;ki.pick={drop:{t0:performance.now(),dur:dd,x0:W/2,y0:G0-R*1.32,x1:(run.c0+.5)*cs,y1:G0-cs*.35}};
+ $('kiTn').textContent=KP[t].n;let max=KP[t].hp,win=0;kiHud(max,max,0);$('kiTop').classList.add('on');await sleep(dd);ki.pick={};ki.shake=6;
+ const sp=ki.fast?4:1;
  for(let i=0;i<run.ev.length;i++){const e=run.ev[i];
   const cols=ki.wide?[ki.pc-1,ki.pc,ki.pc+1].filter(x=>x>=0&&x<KW):[ki.pc];cols.forEach(x=>{const b=ki.run.rows[ki.pr]&&ki.run.rows[ki.pr][x];if(b&&b.t!=='air')b.hp--});
-  e.des.forEach(([X,Y,tt])=>{const b=ki.run.rows[Y][X];b.t='air';const col=tt==='stone'?'#8b8f96':'#8a5a33';for(let k=0;k<(KB[tt].e?14:5);k++)ki.parts.push({x:(X+.5)*cs,y:(Y+1.6)*cs,vx:(Math.random()-.5)*5,vy:-Math.random()*4,c:KB[tt].e?'#ffd84a':col,s:3+Math.random()*3,l:30});
-   if(KB[tt].r){ki.texts.push({s:'+'+fmtX(KB[tt].r),x:(X+.5)*cs,y:(Y+1.4)*cs,l:40})}});
-  if(e.fx==='boom'){cv.animate([{transform:'translate(4px,2px)'},{transform:'translate(-4px,-2px)'},{transform:'none'}],{duration:220})}
-  if(e.fx==='up'){ki.texts.push({s:'УЛУЧШЕНИЕ!',x:cv.clientWidth/2,y:(ki.pr+1)*cs,l:40});$('kiTn').textContent=KP[e.tier].n;max=KP[e.tier].hp}
-  if(e.fx==='mush')ki.texts.push({s:'БОЛЬШАЯ КИРКА',x:cv.clientWidth/2,y:(ki.pr+1)*cs,l:40});
-  win+=e.rew;ki.tier=e.tier;ki.wide=e.wide;ki.pc=e.c;ki.pr=e.r;ki.camT=Math.max(0,e.r-3);kiHud(e.hp,max,win*bet);
-  if(i%sp===0)await sleep(e.des.length?34:22)}
- ki.busy=false;const w=Math.round(win*bet);
- if(w>0){S.bal+=w;draw();const[x,y]=center(cv);burst(x,y,win>=3?180:70);$('kiTxt').innerHTML=`<b>+${w} ★</b>${fmtX(win)} от ставки`}else $('kiTxt').innerHTML='<b>Кирка сломалась</b>Ничего ценного не попалось';
- S.st=S.st||{};$('kiGo').disabled=false;$('kiBet').disabled=false;kiDraw()};
+  e.des.forEach(([X,Y,tt])=>{const b=ki.run.rows[Y][X];b.t='air';const stone=tt==='stone'||KB[tt].r>0,col=stone?'#c3c6bf':'#d9731f',dk=stone?'#8b8e88':'#a04e10';
+   for(let k=0;k<(KB[tt].e?14:6);k++)ki.parts.push({x:(X+.5)*cs,y:G0+(Y+.5)*cs,vx:(Math.random()-.5)*6,vy:-Math.random()*5-1,c:k%2?col:dk,s:cs/8*(1+Math.random()),l:26});
+   if(KB[tt].r)ki.texts.push({s:'+'+(+(KB[tt].r*bet).toFixed(2)).toLocaleString('ru')+' ★',x:(X+.5)*cs,y:G0+Y*cs,l:50,big:KB[tt].r>=1})});
+  if(e.fx==='boom'){ki.shake=12;ki.texts.push({s:'БУМ!',x:(ki.pc+.5)*cs,y:G0+ki.pr*cs,l:45,c:'#ff6b3d',big:1})}
+  if(e.fx==='up'){ki.texts.push({s:'УЛУЧШЕНИЕ!',x:W/2,y:G0+ki.pr*cs-cs,l:55,c:'#7dff6a',big:1});$('kiTn').textContent=KP[e.tier].n;max=KP[e.tier].hp}
+  if(e.fx==='mush')ki.texts.push({s:'БОЛЬШАЯ КИРКА',x:W/2,y:G0+ki.pr*cs-cs,l:55,c:'#ff8ad8',big:1});
+  win+=e.rew;ki.tier=e.tier;ki.wide=e.wide;ki.pc=e.c;ki.pr=e.r;ki.camT=Math.max(0,G0+e.r*cs-kiGeo().H*.42);kiHud(e.hp,max,win*bet);
+  if(i%sp===0)await sleep(e.des.length?36:22)}
+ const w=Math.round(win*bet);ki.pick=null;
+ for(let k=0;k<16;k++)ki.parts.push({x:(ki.pc+.5)*cs,y:G0+ki.pr*cs-cs*.3,vx:(Math.random()-.5)*5,vy:-Math.random()*4,c:KPC[ki.tier][k%2],s:cs/8,l:30});
+ if(w>0){S.bal+=w;draw();burst(innerWidth/2,innerHeight*.45,win>=3?180:70);kiMsg(`+${w.toLocaleString('ru')} ★<small>${fmtX(win)} от ставки</small>`,'win',2600)}else kiMsg('Кирка сломалась<small>Ничего ценного не попалось</small>','',2200);
+ S.st=S.st||{};save();await sleep(900);ki.camT=0;ki.busy=false;kiUi();setTimeout(()=>{if(!ki.busy)$('kiTop').classList.remove('on')},1500)};
+addEventListener('resize',()=>{if(location.hash==='#kirka')kiUi()});
 
 /* --- CLUSTER SLOTS (gates, candy) --- */
 function clSlot(p,cfg){const G=$(p+'G'),st={busy:false};
@@ -1102,7 +1216,7 @@ clSlot('ga',SLOTS.gates);clSlot('ca',SLOTS.candy);
 const SECS=['home','cases','upgrade','rocket','cow','pvp','plinko','mines','kirka','gates','dogs','candy','bonus','inv'];const GSECS=['upgrade','rocket','cow','pvp','plinko','mines','kirka','gates','dogs','candy'];
 const route=()=>{
  const h=location.hash.slice(1),s=SECS.includes(h)?h:'home';
- SECS.forEach(x=>$('s-'+x).classList.toggle('on',x===s));document.body.dataset.bg=GSECS.includes(s)?'game':s;
+ SECS.forEach(x=>$('s-'+x).classList.toggle('on',x===s));document.body.dataset.bg=GSECS.includes(s)?'game':s;document.body.classList.toggle('kifull',s==='kirka');
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.s===(GSECS.includes(s)?'home':s)));
  if(s==='upgrade'&&!busy)drawUp();if(s==='inv')drawInv();if(s==='plinko')requestAnimationFrame(plKick);if(s==='kirka')requestAnimationFrame(kiDraw);if(s==='bonus')drawBonus();if(s==='rocket')fit(),paint(cr.m||1,cr.t||0);
  scrollTo(0,0);
