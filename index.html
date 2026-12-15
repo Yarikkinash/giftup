@@ -1012,7 +1012,7 @@ function dogSpin(fs,sticky){
 /* kirka */
 const KB={dirt:{hp:1,r:0,w:55},stone:{hp:1,r:0,w:30},bear:{hp:5,r:.01,w:2.4,e:'🧸'},heart:{hp:10,r:.05,w:1.4,e:'💝'},star:{hp:15,r:.2,w:.95,e:'⭐'},ton:{hp:20,r:1,w:.38,e:'💠'},plush:{hp:30,r:5,w:.085,e:'🐸'},gift:{hp:3,r:0,w:1.2,e:'🎁'},mush:{hp:2,r:0,w:.8,e:'🍄'},up:{hp:3,r:0,w:.5,e:'⚒️'}};
 const KP=[{n:'Деревянная',hp:100,c:'#b07a3c'},{n:'Каменная',hp:150,c:'#9aa0a6'},{n:'Железная',hp:200,c:'#e6e6e6'},{n:'Алмазная',hp:400,c:'#4fe3e0'}];
-const KREEL=[[-1,57],[0,23],[1,8.5],[2,4.3],[3,1.2]];
+const KREEL=[[-1,56],[0,23],[1,8.5],[2,4.3],[3,1.2]];
 const KW=8;
 function kirkaRun(tier,rs){rs=rs||1;
  const KBW=Object.entries(KB).map(([k,v])=>[k,v.w]);const rows=[],start=[];
@@ -1029,7 +1029,7 @@ function kirkaRun(tier,rs){rs=rs||1;
     if(t==='up'){tier=Math.min(3,tier+1);hp=KP[tier].hp+1;fx='up'}}}
   hp--;if(wide>0)wide--;win+=rew;
   const mid=row(r)[c];let moved=false;
-  if(mid.t==='air'){r++;moved=true;if(Math.random()<.42){c=Math.max(0,Math.min(KW-1,c+(Math.random()<.5?-1:1)))}}
+  if(mid.t==='air'){r++;moved=true;if(Math.random()<.55){const d=Math.random()<.5?-1:1;for(const dd of [d,-d]){const nc=c+dd;if(nc>=0&&nc<KW&&row(r-1)[nc].t==='air'){c=nc;break}}}}
   ev.push({c,r,hp,tier,wide:wide>0,des,rew,fx,moved});
  }
  return{rows,ev,win,start,c0};
@@ -1168,7 +1168,7 @@ function kiRender(){const{cv,W,H,cs,G0,R}=kiGeo(),d=devicePixelRatio||1;if(cv.wi
  kiReelDraw(x,W,G0,R,cam);
  const pk=ki.pick;if(pk){let px,py;const now=performance.now(),sz=cs*(ki.wide?2.6:1.7);
   if(pk.drop){const k=Math.min(1,(now-pk.drop.t0)/pk.drop.dur),e=k*k;px=pk.drop.x0+(pk.drop.x1-pk.drop.x0)*e;py=pk.drop.y0+(pk.drop.y1-pk.drop.y0)*e-cam;ki.ang=(ki.ang||0)+.22;ki.dx=px/cs;ki.dy=(py+cam-G0)/cs}
-  else{const tx=ki.pc+.5,ty=ki.pr-.1;ki.dx+=(tx-ki.dx)*.16;ki.dy+=(ty-ki.dy)*.16;ki.hv=(ki.hv||0)+.022;ki.hy=Math.min(0,(ki.hy||0)+ki.hv);if(ki.hy>=0&&ki.hv>0)ki.hv=0;ki.spv=(ki.spv||0)*.9;ki.ang=(ki.ang||0)+ki.spv+Math.sin(now/90)*.04;px=ki.dx*cs;py=G0+(ki.dy+ki.hy)*cs-cam}
+  else{const tx=ki.pc+.5,ty=ki.pr-.5;ki.dx+=(tx-ki.dx)*.16;ki.dy+=(ty-ki.dy)*.16;ki.hv=(ki.hv||0)+.045;ki.hy=Math.max(-.7,Math.min(0,(ki.hy||0)+ki.hv));if(ki.hy>=0&&ki.hv>0)ki.hv=0;ki.spv=(ki.spv||0)*.9;ki.ang=(ki.ang||0)+ki.spv+Math.sin(now/90)*.04;px=ki.dx*cs;py=G0+(ki.dy+ki.hy)*cs-cam}
   x.save();x.translate(px,py);x.rotate(ki.ang);x.imageSmoothingEnabled=false;x.drawImage(pickSpr(ki.tier),-sz/2,-sz/2,sz,sz);x.restore();
   if(ki.max){const ty=py-sz*.62-8,txt=`${Math.max(0,ki.hp)}/${ki.max}`;x.font='900 17px Manrope,sans-serif';x.textAlign='left';x.textBaseline='middle';const tw=x.measureText(txt).width,hx=Math.max(4,Math.min(W-tw-26,px-(tw+20)/2));
    x.fillStyle='#ff2e4a';const hp=2.2;[[1,0],[2,0],[4,0],[5,0],[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[0,2],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[1,3],[2,3],[3,3],[4,3],[5,3],[2,4],[3,4],[4,4],[3,5]].forEach(([i,j])=>x.fillRect(hx+i*hp,ty-6+j*hp,hp+.2,hp+.2));
@@ -1194,7 +1194,7 @@ $('kiGo').onclick=async()=>{if(ki.busy)return;const bet=KBETS[ki.bi];if(!pay(bet
  S.kmiss=0;save();kiUi();const{cs,G0,R,W}=kiGeo();
  kiMsg(`${KP[t].n} кирка<small>${KP[t].hp} прочности</small>`,'win',1100);await sleep(ki.fast?250:700);
  const run=kirkaRun(t);ki.run={rows:run.start.map(r=>r.map(t=>({t,hp:KB[t].hp})))};ki.tier=t;ki.wide=false;ki.pc=run.c0;ki.pr=0;
- ki.reel=null;const dd=ki.fast?400:850;ki.pick={drop:{t0:performance.now(),dur:dd,x0:W/2,y0:G0-R*1.32,x1:(run.c0+.5)*cs,y1:G0-cs*.35}};
+ ki.reel=null;const dd=ki.fast?400:850;ki.pick={drop:{t0:performance.now(),dur:dd,x0:W/2,y0:G0-R*1.32,x1:(run.c0+.5)*cs,y1:G0-cs*.5}};
  $('kiTn').textContent=KP[t].n;let max=KP[t].hp,win=0;ki.max=max;ki.hp=max;ki.ang=0;kiHud(max,max,0);$('kiCtl').classList.add('run');$('kiWinB').textContent='0,00';$('kiWinB').parentNode.classList.add('on');await sleep(dd);ki.pick={};ki.shake=6;ki.hy=0;ki.hv=-.2;
  const pace=Math.min(170,Math.max(55,26000/run.ev.length));
  for(let i=0;i<run.ev.length;i++){const e=run.ev[i];
@@ -1202,7 +1202,7 @@ $('kiGo').onclick=async()=>{if(ki.busy)return;const bet=KBETS[ki.bi];if(!pay(bet
   e.des.forEach(([X,Y,tt])=>{const b=ki.run.rows[Y][X];b.t='air';const stone=tt==='stone'||KB[tt].r>0,col=stone?'#c3c6bf':'#d9731f',dk=stone?'#8b8e88':'#a04e10';
    for(let k=0;k<(KB[tt].e?14:6);k++)ki.parts.push({x:(X+.5)*cs,y:G0+(Y+.5)*cs,vx:(Math.random()-.5)*6,vy:-Math.random()*5-1,c:k%2?col:dk,s:cs/8*(1+Math.random()),l:26});
    if(KB[tt].r)ki.texts.push({s:(KB[tt].r*bet).toFixed(2),x:(X+.5)*cs,y:G0+(Y+.4)*cs,l:46,c:'#ffffff',big:KB[tt].r>=1})});
-  if(e.des.length||cols.length){ki.hv=-(e.des.length?.17:.12)-Math.random()*.03;ki.spv=(ki.spv||0)+(Math.random()-.5)*.35}
+  if(e.des.length||cols.length){if((ki.hy||0)>-.12)ki.hv=-(e.des.length?.2:.13)-Math.random()*.03;ki.spv=(ki.spv||0)+(Math.random()-.5)*.35}
   if(e.fx==='boom'){ki.shake=14;e.des.forEach(([X,Y])=>{for(let k=0;k<2;k++)ki.parts.push({circ:1,x:(X+.3+Math.random()*.4)*cs,y:G0+(Y+.3+Math.random()*.4)*cs,s:cs*.22,c:'#ff7a1a',l:22+k*6})})}
   if(e.fx==='up'){ki.texts.push({s:'УЛУЧШЕНИЕ!',x:W/2,y:G0+ki.pr*cs-cs,l:55,c:'#7dff6a',big:1});$('kiTn').textContent=KP[e.tier].n;max=KP[e.tier].hp}
   if(e.fx==='mush')ki.texts.push({s:'БОЛЬШАЯ КИРКА',x:W/2,y:G0+ki.pr*cs-cs,l:55,c:'#ff8ad8',big:1});
