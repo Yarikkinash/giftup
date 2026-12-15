@@ -417,7 +417,7 @@ details.rules p{margin:8px 0 0}
   <a class="kib" href="#home" aria-label="Назад"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
   <div class="kitop" id="kiTop"><span class="kitn" id="kiTn">Кирка</span><div class="kihp"><i id="kiHp"></i></div><span class="kiw2" id="kiW">0 ★</span></div>
   <div class="kimsg" id="kiTxt"></div>
-  <div class="kictl">
+  <div class="kictl" id="kiCtl">
    <div class="kirow">
     <button class="kfast" id="kiFast" aria-label="Быстрая игра"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l6 6-6 6M12 6l6 6-6 6"/></svg></button>
     <button class="kpm l" id="kiMinus" aria-label="Уменьшить ставку">−</button>
@@ -431,6 +431,7 @@ details.rules p{margin:8px 0 0}
    </div>
    <div class="kirow3">
     <div><small>БАЛАНС <em>(STARS)</em></small><b id="kiBal">0</b> <button class="kitop-up" id="kiTopup" aria-label="Пополнить демо-звёзды">+</button></div>
+    <div class="kwin"><small>ВЫИГРЫШ</small><b id="kiWinB">0,00</b></div>
     <div class="r"><small>СТАВКА</small><b id="kiBetV">10,00</b></div>
    </div>
   </div>
@@ -650,6 +651,10 @@ body.kifull nav,body.kifull .top,body.kifull .demo{display:none!important}
 .avbet .st{color:var(--gold);font-size:18px}.avbet input{border:0;background:transparent;padding:0;min-height:34px;font:800 18px Manrope,sans-serif;color:#fff}
 .avbet button{flex:none;min-height:34px;padding:0 11px;border-radius:10px;background:#222229;border:1px solid #32323c;font:800 12px Manrope,sans-serif;color:#d9d9df}
 .avbet button:last-child{color:var(--gold);border-color:#ffc40055}
+
+.kitop{display:none!important}
+.kictl.run .kpm,.kictl.run .kspin{visibility:hidden}
+.kirow3 .kwin{text-align:center;opacity:0;transition:opacity .2s}.kirow3 .kwin.on{opacity:1}
 </style>
 <nav><div id="navb"><span class="ind" id="ind"></span>
  <a href="#home" data-s="home" aria-label="Игры"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="f" d="M7 7h10a5 5 0 0 1 4.9 6l-.6 3a2.6 2.6 0 0 1-4.5 1.2L15 15H9l-1.8 2.2A2.6 2.6 0 0 1 2.7 16l-.6-3A5 5 0 0 1 7 7z"/><path class="d" d="M7.5 10v3.4M5.8 11.7h3.4"/><circle class="k" cx="15.6" cy="10.6" r="1"/><circle class="k" cx="17.8" cy="12.8" r="1"/></svg><i>Игры</i></a>
@@ -1011,7 +1016,8 @@ const KREEL=[[-1,57],[0,23],[1,8.5],[2,4.3],[3,1.2]];
 const KW=8;
 function kirkaRun(tier,rs){rs=rs||1;
  const KBW=Object.entries(KB).map(([k,v])=>[k,v.w]);const rows=[],start=[];
- const row=r=>{while(rows.length<=r){const nr=Array.from({length:KW},()=>{const t=rw(KBW);return{t,hp:KB[t].hp}});rows.push(nr);start.push(nr.map(b=>b.t))}return rows[r]};
+ const SP=['up','mush','gift'],KBS=KBW.filter(k=>SP.includes(k[0])),KBN=KBW.filter(k=>!SP.includes(k[0])),pS=KBS.reduce((a,k)=>a+k[1],0)/KBW.reduce((a,k)=>a+k[1],0);
+ const row=r=>{while(rows.length<=r){const up=start[start.length-1],nr=[];for(let i=0;i<KW;i++){let t;if(Math.random()<pS)t=rw(KBS);else{const u=up&&up[i],l=i>0&&nr[i-1].t,ok=v=>v&&!SP.includes(v);if(ok(u)&&Math.random()<.5)t=u;else if(ok(l)&&Math.random()<.3)t=l;else t=rw(KBN)}nr.push({t,hp:KB[t].hp})}rows.push(nr);start.push(nr.map(b=>b.t))}return rows[r]};
  let c=Math.floor(Math.random()*KW),c0=c,r=0,hp=KP[tier].hp,wide=0,win=0;const ev=[];
  const take=(x,y)=>{const b=row(y)[x];if(!b||b.t==='air')return 0;const rew=KB[b.t].r*rs;b.t='air';b.hp=0;return rew};
  let guard=0;
@@ -1023,7 +1029,7 @@ function kirkaRun(tier,rs){rs=rs||1;
     if(t==='up'){tier=Math.min(3,tier+1);hp=KP[tier].hp+1;fx='up'}}}
   hp--;if(wide>0)wide--;win+=rew;
   const mid=row(r)[c];let moved=false;
-  if(mid.t==='air'){r++;moved=true;if(Math.random()<.25){c=Math.max(0,Math.min(KW-1,c+(Math.random()<.5?-1:1)))}}
+  if(mid.t==='air'){r++;moved=true;if(Math.random()<.42){c=Math.max(0,Math.min(KW-1,c+(Math.random()<.5?-1:1)))}}
   ev.push({c,r,hp,tier,wide:wide>0,des,rew,fx,moved});
  }
  return{rows,ev,win,start,c0};
@@ -1104,19 +1110,31 @@ const pickSpr=t=>pxSprite('p'+t,16,g=>{g.lineCap='round';g.strokeStyle='#2b1a0c'
 const xSpr=()=>pxSprite('x',12,g=>{g.lineCap='square';g.strokeStyle='#6d0710';g.lineWidth=4;g.beginPath();g.moveTo(2.5,2.5);g.lineTo(9.5,9.5);g.moveTo(9.5,2.5);g.lineTo(2.5,9.5);g.stroke();g.strokeStyle='#ff3341';g.lineWidth=2;g.beginPath();g.moveTo(2.5,2.5);g.lineTo(9.5,9.5);g.moveTo(9.5,2.5);g.lineTo(2.5,9.5);g.stroke()});
 const kiGeo=()=>{const cv=$('kiC'),W=cv.clientWidth||375,H=cv.clientHeight||800,cs=W/KW;return{cv,W,H,cs,G0:Math.round(H*.645/ (cs/8))*(cs/8),R:Math.min(W*.29,H*.15)}};
 const blockAt=(r,c)=>{const b=ki.run&&ki.run.rows[r]?ki.run.rows[r][c]:null;return b||{t:hash(c+3,r*7+1)<.6?'dirt':'stone',hp:1,v:1}};
-function kiBlock(x,X,Y,s,b,r,c){const P=s/8,t=b.t;
- if(t==='air'){x.fillStyle='#4d2a10';x.fillRect(X,Y,s+.5,s+.5);x.fillStyle='#3b1f0a';for(let i=0;i<8;i++)for(let j=0;j<8;j++)if(hash(c*8+i,r*8+j+500)<.16)x.fillRect(X+i*P,Y+j*P,P+.3,P+.3);return}
- const stone=t==='stone'||(KB[t]&&KB[t].r>0);const base=stone?'#c3c6bf':'#d9731f',dk=stone?'#9a9d97':'#ad5512',lt=stone?'#e0e2dd':'#f29440';
+const KICO={
+ bear:[['oo...oo','ooooooo','odooodo','ooolooo','ooodooo','.ooooo.'],{o:'#f08a2e',d:'#3a1c06',l:'#ffd9a8'}],
+ heart:[['.hh.hh.','hhwhhhh','hhhhhhh','.hhhhh.','..hhh..','...h...'],{h:'#ff3d7a',w:'#ffc2d6'}],
+ star:[['...y...','..yyy..','yyyyyyy','.yyyyy.','..yyy..','.yy.yy.','yy...yy'],{y:'#ffd23f'}],
+ ton:[['.ccccc.','cwccccc','.ccccc.','..ccc..','...c...'],{c:'#2fd3ff',w:'#c9f6ff'}],
+ plush:[['.gg.gg.','gwgggwg','gdgggdg','ggggggg','grrrrrg','.ggggg.'],{g:'#4fc23a',w:'#ffffff',d:'#10300a',r:'#c2264a'}],
+ mush:[['..bbb..','.bbwbb.','bwbbbbb','bbbbbwb','..lll..','..lll..','..lll..'],{b:'#3a52e0',w:'#ffffff',l:'#f3e2c0'}],
+ up:[['ddddddd','dbbbbbd','dddgddd','dbbgbbd','dbbbbbd','ddddddd'],{b:'#a0662f',d:'#4a2c12',g:'#ffd23f'}]};
+const kiIco=(x,X,Y,s,k)=>{const[p,c]=KICO[k],h=p.length,w=p[0].length,P=Math.floor(s*.66/Math.max(w,h)*2)/2||1,ox=X+(s-w*P)/2,oy=Y+(s-h*P)/2;
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){const ch=p[j][i];if(ch!=='.'){x.fillStyle=c[ch];x.fillRect(ox+i*P,oy+j*P,P+.3,P+.3)}}};
+function kiBlock(x,X,Y,s,b,r,c){const P=s/8,t=b.t;if(t==='air')return;
+ const rew=KB[t]&&KB[t].r>0,special=t==='gift'||t==='mush'||t==='up';
+ const stone=t==='stone'||rew||(t==='dirt'&&hash(c+11,r+99)<Math.min(.92,r*.16));
+ let base=stone?'#b9bdb5':'#d9731f',dk=stone?'#949890':'#ad5512',lt=stone?'#d9dcd5':'#f29440';
+ if(t==='gift'){base='#d8262f';dk='#a3141c';lt='#ff5a5f'}if(t==='mush'||t==='up'){base='#e07a26';dk='#b45a14';lt='#f59a45'}if(t==='plush'){base='#4fc23a';dk='#2f8f22';lt='#7fe060'}
  x.fillStyle=base;x.fillRect(X,Y,s+.5,s+.5);
  for(let i=0;i<8;i++)for(let j=0;j<8;j++){const n=hash(c*8+i,r*8+j);if(n<.2){x.fillStyle=dk;x.fillRect(X+i*P,Y+j*P,P+.3,P+.3)}else if(n>.9){x.fillStyle=lt;x.fillRect(X+i*P,Y+j*P,P+.3,P+.3)}}
- if(r===0){x.fillStyle='#5cc72f';x.fillRect(X,Y,s+.5,P*3);x.fillStyle='#86e04f';x.fillRect(X,Y,s+.5,P);x.fillStyle='#3d9a22';for(let i=0;i<8;i++){const h=hash(c*8+i,77);if(h<.55)x.fillRect(X+i*P,Y+P*3,P+.3,P*(h<.25?2:1))}}
- x.fillStyle='#0000002a';x.fillRect(X,Y+s-P*.5,s,P*.5);x.fillRect(X+s-P*.5,Y,P*.5,s);
- if(KB[t]&&KB[t].e){x.fillStyle='#00000030';x.fillRect(X+P,Y+P,s-2*P,s-2*P);x.font=`${s*.56}px serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(KB[t].e,X+s/2,Y+s/2+1)}
- const max=KB[t]?KB[t].hp:1;if(b.hp<max&&b.hp>0){const k=1-b.hp/max;x.fillStyle='#1a0d04aa';for(let i=0;i<8;i++)for(let j=0;j<8;j++)if(hash(c*8+i+9,r*8+j+3)<k*.55)x.fillRect(X+i*P,Y+j*P,P,P);
-  if(max>3){x.fillStyle='#000a';x.fillRect(X+P,Y+s-P*1.8,s-2*P,P);x.fillStyle='#ffd84a';x.fillRect(X+P,Y+s-P*1.8,(s-2*P)*b.hp/max,P)}}}
-function kiScene(x,W,H,cs,G0,cam){const P=cs/8,par=cam*.35;
- const sk=x.createLinearGradient(0,0,0,G0);sk.addColorStop(0,'#6fb8e6');sk.addColorStop(1,'#bfe4f5');x.fillStyle=sk;x.fillRect(0,0,W,Math.max(0,G0-cam+2));
- const hill=(seed,base,amp,col,step)=>{x.fillStyle=col;for(let i=0;i*P*step<W+P*step;i++){const v=Math.sin(i*.23+seed)*.6+Math.sin(i*.07+seed*3)*1+Math.sin(i*.51+seed*2)*.25;const h=Math.round((base+v*amp)/P)*P;x.fillRect(i*P*step,G0-cam*.6-par*.1-h,P*step+.5,h+cam*.6+par)}};
+ x.fillStyle='#ffffff26';x.fillRect(X,Y,s,P*.6);x.fillStyle='#00000038';x.fillRect(X,Y+s-P*.6,s,P*.6);x.fillRect(X+s-P*.6,Y,P*.6,s);
+ if(r===0&&!special){x.fillStyle='#5cc72f';x.fillRect(X,Y,s+.5,P*2.5);x.fillStyle='#86e04f';x.fillRect(X,Y,s+.5,P*.8);x.fillStyle='#3d9a22';for(let i=0;i<8;i++){const h=hash(c*8+i,77);if(h<.55)x.fillRect(X+i*P,Y+P*2.5,P+.3,P*(h<.25?1.6:.8))}}
+ if(t==='gift'){x.fillStyle='#f4f1ea';x.fillRect(X,Y+s*.36,s,s*.28);x.fillStyle='#1a0d04';x.font=`900 ${s*.24}px Manrope,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText('TNT',X+s/2,Y+s*.5+1)}
+ else if(KICO[t])kiIco(x,X,Y,s,t);
+ const max=KB[t]?KB[t].hp:1;if(b.hp<max&&b.hp>0){const k=1-b.hp/max;x.fillStyle='#1a0d04aa';for(let i=0;i<8;i++)for(let j=0;j<8;j++)if(hash(c*8+i+9,r*8+j+3)<k*.5)x.fillRect(X+i*P,Y+j*P,P,P)}}
+function kiScene(x,W,H,cs,G0,cam){const P=cs/8,par=Math.min(cam,H)*.04;G0=H*.68;cam=0;
+ const sk=x.createLinearGradient(0,0,0,H);sk.addColorStop(0,'#6fb8e6');sk.addColorStop(.7,'#bfe4f5');x.fillStyle=sk;x.fillRect(0,0,W,H);
+ const hill=(seed,base,amp,col,step)=>{x.fillStyle=col;for(let i=0;i*P*step<W+P*step;i++){const v=Math.sin(i*.23+seed)*.6+Math.sin(i*.07+seed*3)*1+Math.sin(i*.51+seed*2)*.25;const h=Math.round((base+v*amp)/P)*P;x.fillRect(i*P*step,G0-h,P*step+.5,h+H)}};
  hill(1,H*.33,H*.06,'#a8d2e6',2);hill(4,H*.24,H*.05,'#93c3d8',2);hill(7,H*.13,H*.035,'#86c08e',2);hill(9,H*.07,H*.02,'#6fb070',2);
  const tt=(performance.now()-ki.t0)/1000;
  x.fillStyle='#ffffff';[[.55,.24,5],[.8,.12,4],[.2,.33,3]].forEach(([cx,cy,n],k)=>{const X=((cx*W+tt*6*(k+1))%(W+80))-40,Y=cy*H-par;for(let i=0;i<n;i++){x.fillRect(X+i*P*3,Y-(i%2)*P*2,P*6,P*3)}x.fillRect(X-P*2,Y+P,P*(n*3+6),P*2)});
@@ -1144,17 +1162,19 @@ function kiReelDraw(x,W,G0,R,cam){const cx=W/2,cy=G0-R-R*.32-cam,P=R/22;if(cy<-R
 function kiRender(){const{cv,W,H,cs,G0,R}=kiGeo(),d=devicePixelRatio||1;if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
  const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.imageSmoothingEnabled=false;
  ki.cam+=(ki.camT-ki.cam)*.12;let cam=ki.cam;if(ki.shake>0){ki.shake--;x.translate((Math.random()-.5)*6,(Math.random()-.5)*4)}
- x.fillStyle='#4d2a10';x.fillRect(-10,-10,W+20,H+20);
  kiScene(x,W,H,cs,G0,cam);
  const r0=Math.max(0,Math.floor((cam-G0)/cs)-1),r1=Math.ceil((cam+H-G0)/cs)+1;
  for(let r=r0;r<=r1;r++)for(let c=0;c<KW;c++)kiBlock(x,c*cs,G0+r*cs-cam,cs,blockAt(r,c),r,c);
  kiReelDraw(x,W,G0,R,cam);
- const pk=ki.pick;if(pk){let px,py,ang;const now=performance.now();
-  if(pk.drop){const k=Math.min(1,(now-pk.drop.t0)/pk.drop.dur),e=k*k;px=pk.drop.x0+(pk.drop.x1-pk.drop.x0)*e;py=pk.drop.y0+(pk.drop.y1-pk.drop.y0)*e-cam;ang=k*Math.PI*2.5}
-  else{px=(ki.pc+.5)*cs;py=G0+ki.pr*cs-cs*.35-cam;ang=-.35+Math.sin(now/45)*.5}
-  const s=cs*(ki.wide?2.3:1.25);x.save();x.translate(px,py);x.rotate(ang);x.imageSmoothingEnabled=false;x.drawImage(pickSpr(ki.tier),-s*.62,-s*.38,s,s);x.restore()}
- ki.parts=ki.parts.filter(p=>(p.l-=1)>0);ki.parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.4;x.globalAlpha=Math.min(1,p.l/15);x.fillStyle=p.c;x.fillRect(p.x,p.y-cam,p.s,p.s)});x.globalAlpha=1;
- ki.texts=ki.texts.filter(t=>(t.l-=1)>0);ki.texts.forEach(t=>{const y=t.y-cam-(50-t.l)*.8;x.globalAlpha=Math.min(1,t.l/15);x.font=`800 ${t.big?20:16}px Manrope,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=4;x.strokeStyle='#1a0d04';x.strokeText(t.s,t.x,y);x.fillStyle=t.c||'#ffd84a';x.fillText(t.s,t.x,y)});x.globalAlpha=1}
+ const pk=ki.pick;if(pk){let px,py;const now=performance.now(),sz=cs*(ki.wide?2.6:1.7);
+  if(pk.drop){const k=Math.min(1,(now-pk.drop.t0)/pk.drop.dur),e=k*k;px=pk.drop.x0+(pk.drop.x1-pk.drop.x0)*e;py=pk.drop.y0+(pk.drop.y1-pk.drop.y0)*e-cam;ki.ang=(ki.ang||0)+.22;ki.dx=px/cs;ki.dy=(py+cam-G0)/cs}
+  else{const tx=ki.pc+.5,ty=ki.pr-.1;ki.dx+=(tx-ki.dx)*.28;ki.dy+=(ty-ki.dy)*.28;ki.hop=(ki.hop||0)*.86;ki.spv=(ki.spv||0)*.9;ki.ang=(ki.ang||0)+ki.spv+Math.sin(now/90)*.04;px=ki.dx*cs;py=G0+(ki.dy-ki.hop*.55)*cs-cam}
+  x.save();x.translate(px,py);x.rotate(ki.ang);x.imageSmoothingEnabled=false;x.drawImage(pickSpr(ki.tier),-sz/2,-sz/2,sz,sz);x.restore();
+  if(ki.max){const ty=py-sz*.62-8,txt=`${Math.max(0,ki.hp)}/${ki.max}`;x.font='900 17px Manrope,sans-serif';x.textAlign='left';x.textBaseline='middle';const tw=x.measureText(txt).width,hx=Math.max(4,Math.min(W-tw-26,px-(tw+20)/2));
+   x.fillStyle='#ff2e4a';const hp=2.2;[[1,0],[2,0],[4,0],[5,0],[0,1],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[0,2],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[1,3],[2,3],[3,3],[4,3],[5,3],[2,4],[3,4],[4,4],[3,5]].forEach(([i,j])=>x.fillRect(hx+i*hp,ty-6+j*hp,hp+.2,hp+.2));
+   x.lineWidth=4;x.strokeStyle='#1a0d04';x.strokeText(txt,hx+20,ty+1);x.fillStyle='#fff';x.fillText(txt,hx+20,ty+1)}}
+ ki.parts=ki.parts.filter(p=>(p.l-=1)>0);ki.parts.forEach(p=>{if(p.circ){p.s*=1.04;x.globalAlpha=Math.min(1,p.l/12);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y-cam,p.s,0,7);x.fill();x.fillStyle='#ffe066';x.beginPath();x.arc(p.x,p.y-cam,p.s*.55,0,7);x.fill();return}p.x+=p.vx;p.y+=p.vy;p.vy+=.4;x.globalAlpha=Math.min(1,p.l/15);x.fillStyle=p.c;x.fillRect(p.x,p.y-cam,p.s,p.s)});x.globalAlpha=1;
+ ki.texts=ki.texts.filter(t=>(t.l-=1)>0);ki.texts.forEach(t=>{const y=t.y-cam-(50-t.l)*.8;x.globalAlpha=Math.min(1,t.l/15);x.font=`900 ${t.big?20:14}px Manrope,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=4;x.strokeStyle='#1a0d04';x.strokeText(t.s,t.x,y);x.fillStyle=t.c||'#ffd84a';x.fillText(t.s,t.x,y)});x.globalAlpha=1}
 const kiLoop=()=>{if(location.hash.slice(1)!=='kirka'){ki.raf=0;return}kiRender();ki.raf=requestAnimationFrame(kiLoop)};
 function kiDraw(){kiUi();if(!ki.raf)ki.raf=requestAnimationFrame(kiLoop)}
 const fmtSt=v=>(+v).toLocaleString('ru',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -1166,7 +1186,7 @@ $('kiFast').onclick=()=>{ki.fast=!ki.fast;kiUi()};$('kiTopup').onclick=()=>{S.ba
 $('kiRulesB').onclick=()=>$('kiRules').classList.add('on');$('kiRulesX').onclick=()=>$('kiRules').classList.remove('on');$('kiRules').onclick=e=>{if(e.target===$('kiRules'))$('kiRules').classList.remove('on')};
 const kiHud=(hp,max,win)=>{$('kiHp').style.width=Math.max(0,hp/max*100)+'%';$('kiW').textContent=Math.floor(win).toLocaleString('ru')+' ★'};
 $('kiGo').onclick=async()=>{if(ki.busy)return;const bet=KBETS[ki.bi];if(!pay(bet)){kiUi();return}ki.busy=true;kiUi();$('kiTxt').classList.remove('on');
- if(ki.cam>4){ki.camT=0;await sleep(500)}ki.run=null;ki.pick=null;ki.cam=ki.camT=0;$('kiTop').classList.remove('on');
+ if(ki.cam>4){ki.camT=0;await sleep(500)}ki.run=null;ki.pick=null;ki.cam=ki.camT=0;$('kiCtl').classList.remove('run');$('kiWinB').parentNode.classList.remove('on');
  S.kmiss=S.kmiss||0;let t=rw(KREEL);if(S.kmiss>=7)t=rw(KREEL.slice(1));
  const strip=Array.from({length:ki.fast?8:16},()=>Math.random()<.55?-1:Math.floor(Math.random()*4));strip[0]=-1;strip.push(t);
  const dur=ki.fast?550:1500;ki.reel={strip,t0:performance.now(),dur};await sleep(dur+120);
@@ -1175,22 +1195,23 @@ $('kiGo').onclick=async()=>{if(ki.busy)return;const bet=KBETS[ki.bi];if(!pay(bet
  kiMsg(`${KP[t].n} кирка<small>${KP[t].hp} прочности</small>`,'win',1100);await sleep(ki.fast?250:700);
  const run=kirkaRun(t);ki.run={rows:run.start.map(r=>r.map(t=>({t,hp:KB[t].hp})))};ki.tier=t;ki.wide=false;ki.pc=run.c0;ki.pr=0;
  ki.reel=null;const dd=ki.fast?280:520;ki.pick={drop:{t0:performance.now(),dur:dd,x0:W/2,y0:G0-R*1.32,x1:(run.c0+.5)*cs,y1:G0-cs*.35}};
- $('kiTn').textContent=KP[t].n;let max=KP[t].hp,win=0;kiHud(max,max,0);$('kiTop').classList.add('on');await sleep(dd);ki.pick={};ki.shake=6;
+ $('kiTn').textContent=KP[t].n;let max=KP[t].hp,win=0;ki.max=max;ki.hp=max;ki.ang=0;kiHud(max,max,0);$('kiCtl').classList.add('run');$('kiWinB').textContent='0,00';$('kiWinB').parentNode.classList.add('on');await sleep(dd);ki.pick={};ki.shake=6;ki.hop=.6;
  const sp=ki.fast?4:1;
  for(let i=0;i<run.ev.length;i++){const e=run.ev[i];
   const cols=ki.wide?[ki.pc-1,ki.pc,ki.pc+1].filter(x=>x>=0&&x<KW):[ki.pc];cols.forEach(x=>{const b=ki.run.rows[ki.pr]&&ki.run.rows[ki.pr][x];if(b&&b.t!=='air')b.hp--});
   e.des.forEach(([X,Y,tt])=>{const b=ki.run.rows[Y][X];b.t='air';const stone=tt==='stone'||KB[tt].r>0,col=stone?'#c3c6bf':'#d9731f',dk=stone?'#8b8e88':'#a04e10';
    for(let k=0;k<(KB[tt].e?14:6);k++)ki.parts.push({x:(X+.5)*cs,y:G0+(Y+.5)*cs,vx:(Math.random()-.5)*6,vy:-Math.random()*5-1,c:k%2?col:dk,s:cs/8*(1+Math.random()),l:26});
-   if(KB[tt].r)ki.texts.push({s:'+'+(+(KB[tt].r*bet).toFixed(2)).toLocaleString('ru')+' ★',x:(X+.5)*cs,y:G0+Y*cs,l:50,big:KB[tt].r>=1})});
-  if(e.fx==='boom'){ki.shake=12;ki.texts.push({s:'БУМ!',x:(ki.pc+.5)*cs,y:G0+ki.pr*cs,l:45,c:'#ff6b3d',big:1})}
+   if(KB[tt].r)ki.texts.push({s:(KB[tt].r*bet).toFixed(2),x:(X+.5)*cs,y:G0+(Y+.4)*cs,l:46,c:'#ffffff',big:KB[tt].r>=1})});
+  if(e.des.length||cols.length){ki.hop=Math.min(1,(ki.hop||0)+(e.des.length?.55:.25));ki.spv=(ki.spv||0)+(Math.random()-.5)*.5}
+  if(e.fx==='boom'){ki.shake=14;e.des.forEach(([X,Y])=>{for(let k=0;k<2;k++)ki.parts.push({circ:1,x:(X+.3+Math.random()*.4)*cs,y:G0+(Y+.3+Math.random()*.4)*cs,s:cs*.22,c:'#ff7a1a',l:22+k*6})})}
   if(e.fx==='up'){ki.texts.push({s:'УЛУЧШЕНИЕ!',x:W/2,y:G0+ki.pr*cs-cs,l:55,c:'#7dff6a',big:1});$('kiTn').textContent=KP[e.tier].n;max=KP[e.tier].hp}
   if(e.fx==='mush')ki.texts.push({s:'БОЛЬШАЯ КИРКА',x:W/2,y:G0+ki.pr*cs-cs,l:55,c:'#ff8ad8',big:1});
-  win+=e.rew;ki.tier=e.tier;ki.wide=e.wide;ki.pc=e.c;ki.pr=e.r;ki.camT=Math.max(0,G0+e.r*cs-kiGeo().H*.42);kiHud(e.hp,max,win*bet);
+  win+=e.rew;ki.tier=e.tier;ki.wide=e.wide;ki.pc=e.c;ki.pr=e.r;ki.camT=Math.max(0,G0+e.r*cs-kiGeo().H*.42);kiHud(e.hp,max,win*bet);ki.hp=e.hp;ki.max=max;$('kiWinB').textContent=(win*bet).toFixed(2).replace('.',',');
   if(i%sp===0)await sleep(e.des.length?36:22)}
- const w=Math.round(win*bet);ki.pick=null;
+ const w=Math.round(win*bet);ki.pick=null;ki.max=0;
  for(let k=0;k<16;k++)ki.parts.push({x:(ki.pc+.5)*cs,y:G0+ki.pr*cs-cs*.3,vx:(Math.random()-.5)*5,vy:-Math.random()*4,c:KPC[ki.tier][k%2],s:cs/8,l:30});
  if(w>0){S.bal+=w;draw();burst(innerWidth/2,innerHeight*.45,win>=3?180:70);kiMsg(`+${w.toLocaleString('ru')} ★<small>${fmtX(win)} от ставки</small>`,'win',2600)}else kiMsg('Кирка сломалась<small>Ничего ценного не попалось</small>','',2200);
- S.st=S.st||{};save();await sleep(900);ki.camT=0;ki.busy=false;kiUi();setTimeout(()=>{if(!ki.busy)$('kiTop').classList.remove('on')},1500)};
+ S.st=S.st||{};save();await sleep(900);ki.camT=0;ki.busy=false;kiUi();$('kiCtl').classList.remove('run');setTimeout(()=>{if(!ki.busy)$('kiWinB').parentNode.classList.remove('on')},2500)};
 addEventListener('resize',()=>{if(location.hash==='#kirka')kiUi()});
 
 /* --- PLANE (Самолётик) --- */
