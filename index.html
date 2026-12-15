@@ -1209,7 +1209,7 @@ $('kiGo').onclick=async()=>{if(ki.busy)return;const bet=KBETS[ki.bi];if(!pay(bet
   win+=e.rew;$('kiWinB').textContent=(win*bet).toFixed(2).replace('.',',')};
  while(fi<F-1){await new Promise(r=>requestAnimationFrame(r));const nf=Math.min(F-1,fi+spd0*(ki.fast?3:1));
   for(let k=Math.floor(fi)+1;k<=Math.floor(nf);k++){const e=sim.evs[k];if(e)apply(e)}fi=nf;
-  const fr=sim.frames[Math.floor(fi)];ki.dx=fr[0];ki.dy=fr[1];ki.ang=fr[2];ki.hp=fr[3];ki.max=fr[4];ki.wide=!!fr[5];ki.tier=fr[6];
+  const fr=sim.frames[Math.max(0,Math.floor(fi))];ki.dx=fr[0];ki.dy=fr[1];ki.ang=fr[2];ki.hp=fr[3];ki.max=fr[4];ki.wide=!!fr[5];ki.tier=fr[6];
   const{cs,G0,H}=kiGeo();ki.camT=Math.max(0,G0+ki.dy*cs-H*.45)}
  win=sim.win;
  const w=Math.round(win*bet);ki.pick=null;ki.max=0;
